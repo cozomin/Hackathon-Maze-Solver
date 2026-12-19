@@ -31,7 +31,7 @@ $(wildcard ../makefile.init) \
 $(wildcard ../makefile.targets) \
 
 
-BUILD_ARTIFACT_NAME := nxpcup-linefollower
+BUILD_ARTIFACT_NAME := Hackathon-Maze-Solver
 BUILD_ARTIFACT_EXTENSION := axf
 BUILD_ARTIFACT_PREFIX :=
 BUILD_ARTIFACT := $(BUILD_ARTIFACT_PREFIX)$(BUILD_ARTIFACT_NAME)$(if $(BUILD_ARTIFACT_EXTENSION),.$(BUILD_ARTIFACT_EXTENSION),)
@@ -43,24 +43,24 @@ all:
 	+@$(MAKE) --no-print-directory main-build && $(MAKE) --no-print-directory post-build
 
 # Main-build Target
-main-build: nxpcup-linefollower.axf
+main-build: Hackathon-Maze-Solver.axf
 
 # Tool invocations
-nxpcup-linefollower.axf: $(OBJS) $(USER_OBJS) makefile $(OPTIONAL_TOOL_DEPS)
+Hackathon-Maze-Solver.axf: $(OBJS) $(USER_OBJS) makefile $(OPTIONAL_TOOL_DEPS)
 	@echo 'Building target: $@'
 	@echo 'Invoking: MCU Linker'
-	arm-none-eabi-gcc -nostdlib -Xlinker -no-warn-rwx-segments -Xlinker -Map="nxpcup-linefollower.map" -Xlinker --gc-sections -Xlinker -print-memory-usage -Xlinker --sort-section=alignment -Xlinker --cref -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -T nxpcup-linefollower_Debug.ld -o "nxpcup-linefollower.axf" $(OBJS) $(USER_OBJS) $(LIBS)
+	arm-none-eabi-gcc -nostdlib -Xlinker -no-warn-rwx-segments -Xlinker -Map="Hackathon-Maze-Solver.map" -Xlinker --gc-sections -Xlinker -print-memory-usage -Xlinker --sort-section=alignment -Xlinker --cref -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -T Hackathon-Maze-Solver_Debug.ld -o "Hackathon-Maze-Solver.axf" $(OBJS) $(USER_OBJS) $(LIBS)
 	@echo 'Finished building target: $@'
 	@echo ' '
 
 # Other Targets
 clean:
-	-$(RM) nxpcup-linefollower.axf
+	-$(RM) Hackathon-Maze-Solver.axf
 	-@echo ' '
 
 post-build:
 	-@echo 'Performing post-build steps'
-	-arm-none-eabi-size "nxpcup-linefollower.axf"; # arm-none-eabi-objcopy -v -O binary "nxpcup-linefollower.axf" "nxpcup-linefollower.bin" ; # checksum -p MCXN947 -d "nxpcup-linefollower.bin";
+	-arm-none-eabi-size "Hackathon-Maze-Solver.axf"; # arm-none-eabi-objcopy -v -O binary "Hackathon-Maze-Solver.axf" "Hackathon-Maze-Solver.bin" ; # checksum -p MCXN947 -d "Hackathon-Maze-Solver.bin";
 	-@echo ' '
 
 .PHONY: all clean dependents main-build post-build
