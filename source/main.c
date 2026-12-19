@@ -243,15 +243,15 @@ Direction set_direction(uint8_t sensors)
 
 void setEngine(Direction dir, int speed)
 {
-    if (dir == LEFT || dir == REVERSE)
+    if (dir == LEFT)
     {
-        speedL = 2 * speed;
-        speedR = -speed - TURN_OFFSET;
+        speedL = 2 * speed + TURN_OFFSET*2;
+        speedR = -speed;
     }
     else
     {
-        speedL = -speed - TURN_OFFSET;
-        speedR = 2 * speed;
+        speedL = -speed ;
+        speedR = 2 * speed + TURN_OFFSET*2;
     }
 }
 

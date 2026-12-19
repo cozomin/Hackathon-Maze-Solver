@@ -7837,7 +7837,7 @@ END GROUP
  *(SORT_BY_ALIGNMENT(.rodata.$Flash2.*))
  *(SORT_BY_ALIGNMENT(.rodata.$PROGRAM_FLASH1.*))
 
-.text           0x00000000     0x551c
+.text           0x00000000     0x5510
  FILL mask 0xff
                 0x00000000                        __vectors_start__ = ABSOLUTE (.)
  *(SORT_BY_ALIGNMENT(.isr_vector))
@@ -7847,16 +7847,16 @@ END GROUP
                 0x000002b0                        . = ALIGN (0x4)
                 0x000002b0                        __section_table_start = .
                 0x000002b0                        __data_section_table = .
-                0x000002b0        0x4 LONG 0x551c LOADADDR (.data)
+                0x000002b0        0x4 LONG 0x5510 LOADADDR (.data)
                 0x000002b4        0x4 LONG 0x20000000 ADDR (.data)
                 0x000002b8        0x4 LONG 0x64 SIZEOF (.data)
-                0x000002bc        0x4 LONG 0x551c LOADADDR (.data_RAM2)
+                0x000002bc        0x4 LONG 0x5510 LOADADDR (.data_RAM2)
                 0x000002c0        0x4 LONG 0x4000000 ADDR (.data_RAM2)
                 0x000002c4        0x4 LONG 0x0 SIZEOF (.data_RAM2)
-                0x000002c8        0x4 LONG 0x551c LOADADDR (.data_RAM3)
+                0x000002c8        0x4 LONG 0x5510 LOADADDR (.data_RAM3)
                 0x000002cc        0x4 LONG 0x20060000 ADDR (.data_RAM3)
                 0x000002d0        0x4 LONG 0x0 SIZEOF (.data_RAM3)
-                0x000002d4        0x4 LONG 0x551c LOADADDR (.data_RAM4)
+                0x000002d4        0x4 LONG 0x5510 LOADADDR (.data_RAM4)
                 0x000002d8        0x4 LONG 0x400ba000 ADDR (.data_RAM4)
                 0x000002dc        0x4 LONG 0x0 SIZEOF (.data_RAM4)
                 0x000002e0                        __data_section_table_end = .
@@ -8030,1073 +8030,1073 @@ END GROUP
                 0x000006a4       0x50 ./source/main.o
                 0x000006a4                set_direction
  .text.setEngine
-                0x000006f4       0x58 ./source/main.o
+                0x000006f4       0x4c ./source/main.o
                 0x000006f4                setEngine
  .text.enterState
-                0x0000074c       0x2c ./source/main.o
+                0x00000740       0x2c ./source/main.o
  .text.resetMazeCounters
-                0x00000778       0x38 ./source/main.o
+                0x0000076c       0x38 ./source/main.o
  .text.updateState
-                0x000007b0      0x1e8 ./source/main.o
-                0x000007b0                updateState
+                0x000007a4      0x1e8 ./source/main.o
+                0x000007a4                updateState
  .text.stateAction
-                0x00000998       0xbc ./source/main.o
-                0x00000998                stateAction
- .text.main     0x00000a54       0xc4 ./source/main.o
-                0x00000a54                main
+                0x0000098c       0xbc ./source/main.o
+                0x0000098c                stateAction
+ .text.main     0x00000a48       0xc4 ./source/main.o
+                0x00000a48                main
  .text.CLOCK_IsPLL0Locked
-                0x00000b18       0x28 ./drivers/fsl_clock.o
+                0x00000b0c       0x28 ./drivers/fsl_clock.o
  .text.CLOCK_SetupFROHFClocking
-                0x00000b40       0x9c ./drivers/fsl_clock.o
-                0x00000b40                CLOCK_SetupFROHFClocking
+                0x00000b34       0x9c ./drivers/fsl_clock.o
+                0x00000b34                CLOCK_SetupFROHFClocking
  .text.CLOCK_SetPll0MonitorMode
-                0x00000bdc       0x38 ./drivers/fsl_clock.o
-                0x00000bdc                CLOCK_SetPll0MonitorMode
+                0x00000bd0       0x38 ./drivers/fsl_clock.o
+                0x00000bd0                CLOCK_SetPll0MonitorMode
  .text.CLOCK_AttachClk
-                0x00000c14       0xb0 ./drivers/fsl_clock.o
-                0x00000c14                CLOCK_AttachClk
+                0x00000c08       0xb0 ./drivers/fsl_clock.o
+                0x00000c08                CLOCK_AttachClk
  .text.CLOCK_SetClkDiv
-                0x00000cc4       0x54 ./drivers/fsl_clock.o
-                0x00000cc4                CLOCK_SetClkDiv
+                0x00000cb8       0x54 ./drivers/fsl_clock.o
+                0x00000cb8                CLOCK_SetClkDiv
  .text.CLOCK_GetPLL0InClockRate
-                0x00000d18       0x5c ./drivers/fsl_clock.o
-                0x00000d18                CLOCK_GetPLL0InClockRate
+                0x00000d0c       0x5c ./drivers/fsl_clock.o
+                0x00000d0c                CLOCK_GetPLL0InClockRate
  .text.CLOCK_SetPLL0Freq
-                0x00000d74      0x10c ./drivers/fsl_clock.o
-                0x00000d74                CLOCK_SetPLL0Freq
+                0x00000d68      0x10c ./drivers/fsl_clock.o
+                0x00000d68                CLOCK_SetPLL0Freq
  .text.CLOCK_GetClk48MFreq
-                0x00000e80       0x2c ./drivers/fsl_clock.o
+                0x00000e74       0x2c ./drivers/fsl_clock.o
  .text.CLOCK_GetExtClkFreq
-                0x00000eac       0x2c ./drivers/fsl_clock.o
+                0x00000ea0       0x2c ./drivers/fsl_clock.o
  .text.CLOCK_GetOsc32KFreq
-                0x00000ed8       0x4c ./drivers/fsl_clock.o
+                0x00000ecc       0x4c ./drivers/fsl_clock.o
  .text.findPll0PreDiv
-                0x00000f24       0x40 ./drivers/fsl_clock.o
+                0x00000f18       0x40 ./drivers/fsl_clock.o
  .text.findPll0PostDiv
-                0x00000f64       0x60 ./drivers/fsl_clock.o
+                0x00000f58       0x60 ./drivers/fsl_clock.o
  .text.findPll0MMult
-                0x00000fc4       0xac ./drivers/fsl_clock.o
+                0x00000fb8       0xac ./drivers/fsl_clock.o
  .text.SDK_DelayAtLeastUs
-                0x00001070       0x8c ./drivers/fsl_common_arm.o
-                0x00001070                SDK_DelayAtLeastUs
+                0x00001064       0x8c ./drivers/fsl_common_arm.o
+                0x00001064                SDK_DelayAtLeastUs
  .text.__NVIC_EnableIRQ
-                0x000010fc       0x3c ./drivers/fsl_ctimer.o
+                0x000010f0       0x3c ./drivers/fsl_ctimer.o
  .text.CTIMER_GetInstance
-                0x00001138       0x54 ./drivers/fsl_ctimer.o
+                0x0000112c       0x54 ./drivers/fsl_ctimer.o
  .text.CTIMER_Init
-                0x0000118c       0x80 ./drivers/fsl_ctimer.o
-                0x0000118c                CTIMER_Init
+                0x00001180       0x80 ./drivers/fsl_ctimer.o
+                0x00001180                CTIMER_Init
  .text.CTIMER_SetupPwmPeriod
-                0x0000120c       0xd8 ./drivers/fsl_ctimer.o
-                0x0000120c                CTIMER_SetupPwmPeriod
+                0x00001200       0xd8 ./drivers/fsl_ctimer.o
+                0x00001200                CTIMER_SetupPwmPeriod
  .text.CTIMER_UpdatePwmDutycycle
-                0x000012e4       0xc4 ./drivers/fsl_ctimer.o
-                0x000012e4                CTIMER_UpdatePwmDutycycle
+                0x000012d8       0xc4 ./drivers/fsl_ctimer.o
+                0x000012d8                CTIMER_UpdatePwmDutycycle
  .text.CTIMER_GenericIRQHandler
-                0x000013a8       0xb4 ./drivers/fsl_ctimer.o
+                0x0000139c       0xb4 ./drivers/fsl_ctimer.o
  .text.EDMA_SetChannelMux
-                0x0000145c       0x4c ./drivers/fsl_edma.o
+                0x00001450       0x4c ./drivers/fsl_edma.o
  .text.EDMA_EnableChannelMasterIDReplication
-                0x000014a8       0x70 ./drivers/fsl_edma.o
+                0x0000149c       0x70 ./drivers/fsl_edma.o
  .text.EDMA_SetChannelSecurityLevel
-                0x00001518       0x70 ./drivers/fsl_edma.o
+                0x0000150c       0x70 ./drivers/fsl_edma.o
  .text.EDMA_SetChannelProtectionLevel
-                0x00001588       0x70 ./drivers/fsl_edma.o
+                0x0000157c       0x70 ./drivers/fsl_edma.o
  .text.EDMA_GetInstance
-                0x000015f8       0x4c ./drivers/fsl_edma.o
+                0x000015ec       0x4c ./drivers/fsl_edma.o
  .text.EDMA_Init
-                0x00001644       0xdc ./drivers/fsl_edma.o
-                0x00001644                EDMA_Init
+                0x00001638       0xdc ./drivers/fsl_edma.o
+                0x00001638                EDMA_Init
  .text.EDMA_InitChannel
-                0x00001720       0x70 ./drivers/fsl_edma.o
-                0x00001720                EDMA_InitChannel
+                0x00001714       0x70 ./drivers/fsl_edma.o
+                0x00001714                EDMA_InitChannel
  .text.EDMA_SetChannelPreemptionConfig
-                0x00001790       0x6c ./drivers/fsl_edma.o
-                0x00001790                EDMA_SetChannelPreemptionConfig
+                0x00001784       0x6c ./drivers/fsl_edma.o
+                0x00001784                EDMA_SetChannelPreemptionConfig
  .text.EDMA_HandleIRQ
-                0x000017fc      0x1a4 ./drivers/fsl_edma.o
-                0x000017fc                EDMA_HandleIRQ
+                0x000017f0      0x1a4 ./drivers/fsl_edma.o
+                0x000017f0                EDMA_HandleIRQ
  .text.EDMA_DriverIRQHandler
-                0x000019a0       0x4c ./drivers/fsl_edma.o
-                0x000019a0                EDMA_DriverIRQHandler
+                0x00001994       0x4c ./drivers/fsl_edma.o
+                0x00001994                EDMA_DriverIRQHandler
  .text.GPIO_GetInstance
-                0x000019ec       0x4c ./drivers/fsl_gpio.o
+                0x000019e0       0x4c ./drivers/fsl_gpio.o
  .text.GPIO_PortClockEnable
-                0x00001a38       0x54 ./drivers/fsl_gpio.o
+                0x00001a2c       0x54 ./drivers/fsl_gpio.o
  .text.GPIO_PinInit
-                0x00001a8c       0x6c ./drivers/fsl_gpio.o
-                0x00001a8c                GPIO_PinInit
+                0x00001a80       0x6c ./drivers/fsl_gpio.o
+                0x00001a80                GPIO_PinInit
  .text.LP_FLEXCOMM_GetInterruptStatus
-                0x00001af8       0x28 ./drivers/fsl_lpflexcomm.o
-                0x00001af8                LP_FLEXCOMM_GetInterruptStatus
+                0x00001aec       0x28 ./drivers/fsl_lpflexcomm.o
+                0x00001aec                LP_FLEXCOMM_GetInterruptStatus
  .text.LP_FLEXCOMM_CommonIRQHandler
-                0x00001b20       0xb8 ./drivers/fsl_lpflexcomm.o
+                0x00001b14       0xb8 ./drivers/fsl_lpflexcomm.o
  .text.RESET_SetPeripheralReset
-                0x00001bd8       0x64 ./drivers/fsl_reset.o
-                0x00001bd8                RESET_SetPeripheralReset
+                0x00001bcc       0x64 ./drivers/fsl_reset.o
+                0x00001bcc                RESET_SetPeripheralReset
  .text.RESET_ClearPeripheralReset
-                0x00001c3c       0x64 ./drivers/fsl_reset.o
-                0x00001c3c                RESET_ClearPeripheralReset
+                0x00001c30       0x64 ./drivers/fsl_reset.o
+                0x00001c30                RESET_ClearPeripheralReset
  .text.SPC_SetSRAMOperateVoltage
-                0x00001ca0       0x58 ./drivers/fsl_spc.o
-                0x00001ca0                SPC_SetSRAMOperateVoltage
+                0x00001c94       0x58 ./drivers/fsl_spc.o
+                0x00001c94                SPC_SetSRAMOperateVoltage
  .text.SPC_SetActiveModeCoreLDORegulatorConfig
-                0x00001cf8       0x94 ./drivers/fsl_spc.o
-                0x00001cf8                SPC_SetActiveModeCoreLDORegulatorConfig
+                0x00001cec       0x94 ./drivers/fsl_spc.o
+                0x00001cec                SPC_SetActiveModeCoreLDORegulatorConfig
  .text.SPC_SetActiveModeDCDCRegulatorConfig
-                0x00001d8c       0x68 ./drivers/fsl_spc.o
-                0x00001d8c                SPC_SetActiveModeDCDCRegulatorConfig
+                0x00001d80       0x68 ./drivers/fsl_spc.o
+                0x00001d80                SPC_SetActiveModeDCDCRegulatorConfig
  .text.SystemInit
-                0x00001df4      0x124 ./device/system_MCXN947_cm33_core0.o
-                0x00001df4                SystemInit
+                0x00001de8      0x124 ./device/system_MCXN947_cm33_core0.o
+                0x00001de8                SystemInit
  .text.BOARD_InitDebugConsole
-                0x00001f18       0x2c ./board/board.o
-                0x00001f18                BOARD_InitDebugConsole
+                0x00001f0c       0x2c ./board/board.o
+                0x00001f0c                BOARD_InitDebugConsole
  .text.BOARD_BootClockPLL150M
-                0x00001f44      0x174 ./board/clock_config.o
-                0x00001f44                BOARD_BootClockPLL150M
+                0x00001f38      0x174 ./board/clock_config.o
+                0x00001f38                BOARD_BootClockPLL150M
  .text.__NVIC_EnableIRQ
-                0x000020b8       0x3c ./board/peripherals.o
+                0x000020ac       0x3c ./board/peripherals.o
  .text.__NVIC_SetPriority
-                0x000020f4       0x54 ./board/peripherals.o
+                0x000020e8       0x54 ./board/peripherals.o
  .text.CTIMER0_init
-                0x00002148       0x54 ./board/peripherals.o
+                0x0000213c       0x54 ./board/peripherals.o
  .text.BOARD_InitPeripherals
-                0x0000219c       0x34 ./board/peripherals.o
-                0x0000219c                BOARD_InitPeripherals
+                0x00002190       0x34 ./board/peripherals.o
+                0x00002190                BOARD_InitPeripherals
  .text.PORT_SetPinConfig
-                0x000021d0       0x38 ./board/pin_mux.o
+                0x000021c4       0x38 ./board/pin_mux.o
  .text.BOARD_InitPins
-                0x00002208      0x4ec ./board/pin_mux.o
-                0x00002208                BOARD_InitPins
- .text.malloc   0x000026f4       0xc8 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(alloc.o)
-                0x000026f4                malloc
+                0x000021fc      0x4ec ./board/pin_mux.o
+                0x000021fc                BOARD_InitPins
+ .text.malloc   0x000026e8       0xc8 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(alloc.o)
+                0x000026e8                malloc
  .text._Csys_alloc
-                0x000027bc       0x20 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(alloc.o)
-                0x000027bc                _Csys_alloc
- .text._initio  0x000027dc       0x78 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(initio.o)
-                0x000027dc                _initio
+                0x000027b0       0x20 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(alloc.o)
+                0x000027b0                _Csys_alloc
+ .text._initio  0x000027d0       0x78 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(initio.o)
+                0x000027d0                _initio
  .text.__vfprintf
-                0x00002854      0xb64 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(printf.o)
-                0x00002854                __vfprintf
+                0x00002848      0xb64 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(printf.o)
+                0x00002848                __vfprintf
  .text._vsnprintf
-                0x000033b8       0x68 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(printf.o)
-                0x000033b8                _vsnprintf
- .text._printf  0x00003420       0x54 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(printf.o)
-                0x00003420                _printf
- .text._sbrk    0x00003474       0x3c C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_cr_sbrk.o)
-                0x00003474                _sbrk
+                0x000033ac       0x68 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(printf.o)
+                0x000033ac                _vsnprintf
+ .text._printf  0x00003414       0x54 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(printf.o)
+                0x00003414                _printf
+ .text._sbrk    0x00003468       0x3c C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_cr_sbrk.o)
+                0x00003468                _sbrk
  .text._Cwritebuf
-                0x000034b0       0x70 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_writebuf.o)
-                0x000034b0                _Cwritebuf
- .text.fflush   0x00003520       0x3c C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(fflush.o)
-                0x00003520                fflush
- .text.fseek    0x0000355c       0xf8 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(fseek.o)
-                0x0000355c                fseek
- .text.ftell    0x00003654       0x44 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(ftell.o)
-                0x00003654                ftell
+                0x000034a4       0x70 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_writebuf.o)
+                0x000034a4                _Cwritebuf
+ .text.fflush   0x00003514       0x3c C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(fflush.o)
+                0x00003514                fflush
+ .text.fseek    0x00003550       0xf8 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(fseek.o)
+                0x00003550                fseek
+ .text.ftell    0x00003648       0x44 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(ftell.o)
+                0x00003648                ftell
  .text.__check_heap_overflow
-                0x00003698       0x18 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_cr_check_heap.o)
-                0x00003698                __check_heap_overflow
+                0x0000368c       0x18 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_cr_check_heap.o)
+                0x0000368c                __check_heap_overflow
  .text.__sys_appexit
-                0x000036b0        0xc C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(__sys_appexit.o)
-                0x000036b0                __sys_appexit
-                0x000036b0                __exit
+                0x000036a4        0xc C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(__sys_appexit.o)
+                0x000036a4                __sys_appexit
+                0x000036a4                __exit
  .text.fsl_assert_hook
-                0x000036bc       0x1a ./utilities/fsl_assert.o
-                0x000036bc                fsl_assert_hook
+                0x000036b0       0x1a ./utilities/fsl_assert.o
+                0x000036b0                fsl_assert_hook
  .text.OR_IRQHandler
-                0x000036d6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000036d6                OR_IRQHandler
+                0x000036ca        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000036ca                OR_IRQHandler
  .text.EDMA_0_CH0_IRQHandler
-                0x000036de        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000036de                EDMA_0_CH0_IRQHandler
+                0x000036d2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000036d2                EDMA_0_CH0_IRQHandler
  .text.EDMA_0_CH1_IRQHandler
-                0x000036e6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000036e6                EDMA_0_CH1_IRQHandler
+                0x000036da        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000036da                EDMA_0_CH1_IRQHandler
  .text.EDMA_0_CH2_IRQHandler
-                0x000036ee        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000036ee                EDMA_0_CH2_IRQHandler
+                0x000036e2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000036e2                EDMA_0_CH2_IRQHandler
  .text.EDMA_0_CH3_IRQHandler
-                0x000036f6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000036f6                EDMA_0_CH3_IRQHandler
+                0x000036ea        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000036ea                EDMA_0_CH3_IRQHandler
  .text.EDMA_0_CH4_IRQHandler
-                0x000036fe        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000036fe                EDMA_0_CH4_IRQHandler
+                0x000036f2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000036f2                EDMA_0_CH4_IRQHandler
  .text.EDMA_0_CH5_IRQHandler
-                0x00003706        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003706                EDMA_0_CH5_IRQHandler
+                0x000036fa        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000036fa                EDMA_0_CH5_IRQHandler
  .text.EDMA_0_CH6_IRQHandler
-                0x0000370e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000370e                EDMA_0_CH6_IRQHandler
+                0x00003702        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003702                EDMA_0_CH6_IRQHandler
  .text.EDMA_0_CH7_IRQHandler
-                0x00003716        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003716                EDMA_0_CH7_IRQHandler
+                0x0000370a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000370a                EDMA_0_CH7_IRQHandler
  .text.EDMA_0_CH8_IRQHandler
-                0x0000371e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000371e                EDMA_0_CH8_IRQHandler
+                0x00003712        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003712                EDMA_0_CH8_IRQHandler
  .text.EDMA_0_CH9_IRQHandler
-                0x00003726        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003726                EDMA_0_CH9_IRQHandler
+                0x0000371a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000371a                EDMA_0_CH9_IRQHandler
  .text.EDMA_0_CH10_IRQHandler
-                0x0000372e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000372e                EDMA_0_CH10_IRQHandler
+                0x00003722        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003722                EDMA_0_CH10_IRQHandler
  .text.EDMA_0_CH11_IRQHandler
-                0x00003736        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003736                EDMA_0_CH11_IRQHandler
+                0x0000372a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000372a                EDMA_0_CH11_IRQHandler
  .text.EDMA_0_CH12_IRQHandler
-                0x0000373e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000373e                EDMA_0_CH12_IRQHandler
+                0x00003732        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003732                EDMA_0_CH12_IRQHandler
  .text.EDMA_0_CH13_IRQHandler
-                0x00003746        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003746                EDMA_0_CH13_IRQHandler
+                0x0000373a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000373a                EDMA_0_CH13_IRQHandler
  .text.EDMA_0_CH14_IRQHandler
-                0x0000374e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000374e                EDMA_0_CH14_IRQHandler
+                0x00003742        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003742                EDMA_0_CH14_IRQHandler
  .text.EDMA_0_CH15_IRQHandler
-                0x00003756        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003756                EDMA_0_CH15_IRQHandler
+                0x0000374a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000374a                EDMA_0_CH15_IRQHandler
  .text.GPIO00_IRQHandler
-                0x0000375e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000375e                GPIO00_IRQHandler
+                0x00003752        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003752                GPIO00_IRQHandler
  .text.GPIO01_IRQHandler
-                0x00003766        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003766                GPIO01_IRQHandler
+                0x0000375a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000375a                GPIO01_IRQHandler
  .text.GPIO10_IRQHandler
-                0x0000376e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000376e                GPIO10_IRQHandler
+                0x00003762        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003762                GPIO10_IRQHandler
  .text.GPIO11_IRQHandler
-                0x00003776        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003776                GPIO11_IRQHandler
+                0x0000376a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000376a                GPIO11_IRQHandler
  .text.GPIO20_IRQHandler
-                0x0000377e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000377e                GPIO20_IRQHandler
+                0x00003772        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003772                GPIO20_IRQHandler
  .text.GPIO21_IRQHandler
-                0x00003786        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003786                GPIO21_IRQHandler
+                0x0000377a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000377a                GPIO21_IRQHandler
  .text.GPIO30_IRQHandler
-                0x0000378e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000378e                GPIO30_IRQHandler
+                0x00003782        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003782                GPIO30_IRQHandler
  .text.GPIO31_IRQHandler
-                0x00003796        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003796                GPIO31_IRQHandler
+                0x0000378a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000378a                GPIO31_IRQHandler
  .text.GPIO40_IRQHandler
-                0x0000379e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000379e                GPIO40_IRQHandler
+                0x00003792        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003792                GPIO40_IRQHandler
  .text.GPIO41_IRQHandler
-                0x000037a6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000037a6                GPIO41_IRQHandler
+                0x0000379a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000379a                GPIO41_IRQHandler
  .text.GPIO50_IRQHandler
-                0x000037ae        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000037ae                GPIO50_IRQHandler
+                0x000037a2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000037a2                GPIO50_IRQHandler
  .text.GPIO51_IRQHandler
-                0x000037b6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000037b6                GPIO51_IRQHandler
+                0x000037aa        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000037aa                GPIO51_IRQHandler
  .text.UTICK0_IRQHandler
-                0x000037be        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000037be                UTICK0_IRQHandler
+                0x000037b2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000037b2                UTICK0_IRQHandler
  .text.MRT0_IRQHandler
-                0x000037c6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000037c6                MRT0_IRQHandler
+                0x000037ba        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000037ba                MRT0_IRQHandler
  .text.CTIMER0_IRQHandler
-                0x000037ce        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000037ce                CTIMER0_IRQHandler
+                0x000037c2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000037c2                CTIMER0_IRQHandler
  .text.CTIMER1_IRQHandler
-                0x000037d6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000037d6                CTIMER1_IRQHandler
+                0x000037ca        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000037ca                CTIMER1_IRQHandler
  .text.SCT0_IRQHandler
-                0x000037de        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000037de                SCT0_IRQHandler
+                0x000037d2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000037d2                SCT0_IRQHandler
  .text.CTIMER2_IRQHandler
-                0x000037e6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000037e6                CTIMER2_IRQHandler
+                0x000037da        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000037da                CTIMER2_IRQHandler
  .text.LP_FLEXCOMM0_IRQHandler
-                0x000037ee        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000037ee                LP_FLEXCOMM0_IRQHandler
+                0x000037e2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000037e2                LP_FLEXCOMM0_IRQHandler
  .text.LP_FLEXCOMM1_IRQHandler
-                0x000037f6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000037f6                LP_FLEXCOMM1_IRQHandler
+                0x000037ea        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000037ea                LP_FLEXCOMM1_IRQHandler
  .text.LP_FLEXCOMM2_IRQHandler
-                0x000037fe        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000037fe                LP_FLEXCOMM2_IRQHandler
+                0x000037f2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000037f2                LP_FLEXCOMM2_IRQHandler
  .text.LP_FLEXCOMM3_IRQHandler
-                0x00003806        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003806                LP_FLEXCOMM3_IRQHandler
+                0x000037fa        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000037fa                LP_FLEXCOMM3_IRQHandler
  .text.LP_FLEXCOMM4_IRQHandler
-                0x0000380e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000380e                LP_FLEXCOMM4_IRQHandler
+                0x00003802        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003802                LP_FLEXCOMM4_IRQHandler
  .text.LP_FLEXCOMM5_IRQHandler
-                0x00003816        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003816                LP_FLEXCOMM5_IRQHandler
+                0x0000380a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000380a                LP_FLEXCOMM5_IRQHandler
  .text.LP_FLEXCOMM6_IRQHandler
-                0x0000381e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000381e                LP_FLEXCOMM6_IRQHandler
+                0x00003812        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003812                LP_FLEXCOMM6_IRQHandler
  .text.LP_FLEXCOMM7_IRQHandler
-                0x00003826        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003826                LP_FLEXCOMM7_IRQHandler
+                0x0000381a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000381a                LP_FLEXCOMM7_IRQHandler
  .text.LP_FLEXCOMM8_IRQHandler
-                0x0000382e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000382e                LP_FLEXCOMM8_IRQHandler
+                0x00003822        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003822                LP_FLEXCOMM8_IRQHandler
  .text.LP_FLEXCOMM9_IRQHandler
-                0x00003836        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003836                LP_FLEXCOMM9_IRQHandler
+                0x0000382a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000382a                LP_FLEXCOMM9_IRQHandler
  .text.ADC0_IRQHandler
-                0x0000383e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000383e                ADC0_IRQHandler
+                0x00003832        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003832                ADC0_IRQHandler
  .text.ADC1_IRQHandler
-                0x00003846        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003846                ADC1_IRQHandler
+                0x0000383a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000383a                ADC1_IRQHandler
  .text.PINT0_IRQHandler
-                0x0000384e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000384e                PINT0_IRQHandler
+                0x00003842        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003842                PINT0_IRQHandler
  .text.PDM_EVENT_IRQHandler
-                0x00003856        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003856                PDM_EVENT_IRQHandler
+                0x0000384a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000384a                PDM_EVENT_IRQHandler
  .text.Reserved65_IRQHandler
-                0x0000385e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000385e                Reserved65_IRQHandler
+                0x00003852        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003852                Reserved65_IRQHandler
  .text.USB0_FS_IRQHandler
-                0x00003866        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003866                USB0_FS_IRQHandler
+                0x0000385a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000385a                USB0_FS_IRQHandler
  .text.USB0_DCD_IRQHandler
-                0x0000386e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000386e                USB0_DCD_IRQHandler
+                0x00003862        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003862                USB0_DCD_IRQHandler
  .text.RTC_IRQHandler
-                0x00003876        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003876                RTC_IRQHandler
+                0x0000386a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000386a                RTC_IRQHandler
  .text.SMARTDMA_IRQHandler
-                0x0000387e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000387e                SMARTDMA_IRQHandler
+                0x00003872        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003872                SMARTDMA_IRQHandler
  .text.MAILBOX_IRQHandler
-                0x00003886        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003886                MAILBOX_IRQHandler
+                0x0000387a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000387a                MAILBOX_IRQHandler
  .text.CTIMER3_IRQHandler
-                0x0000388e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000388e                CTIMER3_IRQHandler
+                0x00003882        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003882                CTIMER3_IRQHandler
  .text.CTIMER4_IRQHandler
-                0x00003896        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003896                CTIMER4_IRQHandler
+                0x0000388a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000388a                CTIMER4_IRQHandler
  .text.OS_EVENT_IRQHandler
-                0x0000389e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000389e                OS_EVENT_IRQHandler
+                0x00003892        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003892                OS_EVENT_IRQHandler
  .text.FLEXSPI0_IRQHandler
-                0x000038a6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000038a6                FLEXSPI0_IRQHandler
+                0x0000389a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000389a                FLEXSPI0_IRQHandler
  .text.SAI0_IRQHandler
-                0x000038ae        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000038ae                SAI0_IRQHandler
+                0x000038a2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000038a2                SAI0_IRQHandler
  .text.SAI1_IRQHandler
-                0x000038b6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000038b6                SAI1_IRQHandler
+                0x000038aa        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000038aa                SAI1_IRQHandler
  .text.USDHC0_IRQHandler
-                0x000038be        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000038be                USDHC0_IRQHandler
+                0x000038b2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000038b2                USDHC0_IRQHandler
  .text.CAN0_IRQHandler
-                0x000038c6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000038c6                CAN0_IRQHandler
+                0x000038ba        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000038ba                CAN0_IRQHandler
  .text.CAN1_IRQHandler
-                0x000038ce        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000038ce                CAN1_IRQHandler
+                0x000038c2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000038c2                CAN1_IRQHandler
  .text.Reserved80_IRQHandler
-                0x000038d6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000038d6                Reserved80_IRQHandler
+                0x000038ca        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000038ca                Reserved80_IRQHandler
  .text.Reserved81_IRQHandler
-                0x000038de        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000038de                Reserved81_IRQHandler
+                0x000038d2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000038d2                Reserved81_IRQHandler
  .text.USB1_HS_PHY_IRQHandler
-                0x000038e6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000038e6                USB1_HS_PHY_IRQHandler
+                0x000038da        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000038da                USB1_HS_PHY_IRQHandler
  .text.USB1_HS_IRQHandler
-                0x000038ee        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000038ee                USB1_HS_IRQHandler
+                0x000038e2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000038e2                USB1_HS_IRQHandler
  .text.SEC_HYPERVISOR_CALL_IRQHandler
-                0x000038f6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000038f6                SEC_HYPERVISOR_CALL_IRQHandler
+                0x000038ea        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000038ea                SEC_HYPERVISOR_CALL_IRQHandler
  .text.Reserved85_IRQHandler
-                0x000038fe        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000038fe                Reserved85_IRQHandler
+                0x000038f2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000038f2                Reserved85_IRQHandler
  .text.PLU_IRQHandler
-                0x00003906        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003906                PLU_IRQHandler
+                0x000038fa        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000038fa                PLU_IRQHandler
  .text.Freqme_IRQHandler
-                0x0000390e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000390e                Freqme_IRQHandler
+                0x00003902        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003902                Freqme_IRQHandler
  .text.SEC_VIO_IRQHandler
-                0x00003916        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003916                SEC_VIO_IRQHandler
+                0x0000390a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000390a                SEC_VIO_IRQHandler
  .text.ELS_IRQHandler
-                0x0000391e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000391e                ELS_IRQHandler
+                0x00003912        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003912                ELS_IRQHandler
  .text.PKC_IRQHandler
-                0x00003926        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003926                PKC_IRQHandler
+                0x0000391a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000391a                PKC_IRQHandler
  .text.PUF_IRQHandler
-                0x0000392e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000392e                PUF_IRQHandler
+                0x00003922        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003922                PUF_IRQHandler
  .text.PQ_IRQHandler
-                0x00003936        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003936                PQ_IRQHandler
+                0x0000392a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000392a                PQ_IRQHandler
  .text.EDMA_1_CH0_IRQHandler
-                0x0000393e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000393e                EDMA_1_CH0_IRQHandler
+                0x00003932        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003932                EDMA_1_CH0_IRQHandler
  .text.EDMA_1_CH1_IRQHandler
-                0x00003946        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003946                EDMA_1_CH1_IRQHandler
+                0x0000393a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000393a                EDMA_1_CH1_IRQHandler
  .text.EDMA_1_CH2_IRQHandler
-                0x0000394e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000394e                EDMA_1_CH2_IRQHandler
+                0x00003942        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003942                EDMA_1_CH2_IRQHandler
  .text.EDMA_1_CH3_IRQHandler
-                0x00003956        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003956                EDMA_1_CH3_IRQHandler
+                0x0000394a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000394a                EDMA_1_CH3_IRQHandler
  .text.EDMA_1_CH4_IRQHandler
-                0x0000395e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000395e                EDMA_1_CH4_IRQHandler
+                0x00003952        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003952                EDMA_1_CH4_IRQHandler
  .text.EDMA_1_CH5_IRQHandler
-                0x00003966        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003966                EDMA_1_CH5_IRQHandler
+                0x0000395a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000395a                EDMA_1_CH5_IRQHandler
  .text.EDMA_1_CH6_IRQHandler
-                0x0000396e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000396e                EDMA_1_CH6_IRQHandler
+                0x00003962        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003962                EDMA_1_CH6_IRQHandler
  .text.EDMA_1_CH7_IRQHandler
-                0x00003976        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003976                EDMA_1_CH7_IRQHandler
+                0x0000396a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000396a                EDMA_1_CH7_IRQHandler
  .text.EDMA_1_CH8_IRQHandler
-                0x0000397e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000397e                EDMA_1_CH8_IRQHandler
+                0x00003972        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003972                EDMA_1_CH8_IRQHandler
  .text.EDMA_1_CH9_IRQHandler
-                0x00003986        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003986                EDMA_1_CH9_IRQHandler
+                0x0000397a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000397a                EDMA_1_CH9_IRQHandler
  .text.EDMA_1_CH10_IRQHandler
-                0x0000398e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000398e                EDMA_1_CH10_IRQHandler
+                0x00003982        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003982                EDMA_1_CH10_IRQHandler
  .text.EDMA_1_CH11_IRQHandler
-                0x00003996        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003996                EDMA_1_CH11_IRQHandler
+                0x0000398a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000398a                EDMA_1_CH11_IRQHandler
  .text.EDMA_1_CH12_IRQHandler
-                0x0000399e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x0000399e                EDMA_1_CH12_IRQHandler
+                0x00003992        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003992                EDMA_1_CH12_IRQHandler
  .text.EDMA_1_CH13_IRQHandler
-                0x000039a6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000039a6                EDMA_1_CH13_IRQHandler
+                0x0000399a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x0000399a                EDMA_1_CH13_IRQHandler
  .text.EDMA_1_CH14_IRQHandler
-                0x000039ae        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000039ae                EDMA_1_CH14_IRQHandler
+                0x000039a2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000039a2                EDMA_1_CH14_IRQHandler
  .text.EDMA_1_CH15_IRQHandler
-                0x000039b6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000039b6                EDMA_1_CH15_IRQHandler
+                0x000039aa        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000039aa                EDMA_1_CH15_IRQHandler
  .text.CDOG0_IRQHandler
-                0x000039be        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000039be                CDOG0_IRQHandler
+                0x000039b2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000039b2                CDOG0_IRQHandler
  .text.CDOG1_IRQHandler
-                0x000039c6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000039c6                CDOG1_IRQHandler
+                0x000039ba        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000039ba                CDOG1_IRQHandler
  .text.I3C0_IRQHandler
-                0x000039ce        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000039ce                I3C0_IRQHandler
+                0x000039c2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000039c2                I3C0_IRQHandler
  .text.I3C1_IRQHandler
-                0x000039d6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000039d6                I3C1_IRQHandler
+                0x000039ca        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000039ca                I3C1_IRQHandler
  .text.NPU_IRQHandler
-                0x000039de        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000039de                NPU_IRQHandler
+                0x000039d2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000039d2                NPU_IRQHandler
  .text.GDET_IRQHandler
-                0x000039e6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000039e6                GDET_IRQHandler
+                0x000039da        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000039da                GDET_IRQHandler
  .text.VBAT0_IRQHandler
-                0x000039ee        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000039ee                VBAT0_IRQHandler
+                0x000039e2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000039e2                VBAT0_IRQHandler
  .text.EWM0_IRQHandler
-                0x000039f6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000039f6                EWM0_IRQHandler
+                0x000039ea        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000039ea                EWM0_IRQHandler
  .text.TSI_END_OF_SCAN_IRQHandler
-                0x000039fe        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x000039fe                TSI_END_OF_SCAN_IRQHandler
+                0x000039f2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000039f2                TSI_END_OF_SCAN_IRQHandler
  .text.TSI_OUT_OF_SCAN_IRQHandler
-                0x00003a06        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003a06                TSI_OUT_OF_SCAN_IRQHandler
+                0x000039fa        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x000039fa                TSI_OUT_OF_SCAN_IRQHandler
  .text.EMVSIM0_IRQHandler
-                0x00003a0e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003a0e                EMVSIM0_IRQHandler
+                0x00003a02        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003a02                EMVSIM0_IRQHandler
  .text.EMVSIM1_IRQHandler
-                0x00003a16        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003a16                EMVSIM1_IRQHandler
+                0x00003a0a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003a0a                EMVSIM1_IRQHandler
  .text.FLEXIO_IRQHandler
-                0x00003a1e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003a1e                FLEXIO_IRQHandler
+                0x00003a12        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003a12                FLEXIO_IRQHandler
  .text.DAC0_IRQHandler
-                0x00003a26        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003a26                DAC0_IRQHandler
+                0x00003a1a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003a1a                DAC0_IRQHandler
  .text.DAC1_IRQHandler
-                0x00003a2e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003a2e                DAC1_IRQHandler
+                0x00003a22        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003a22                DAC1_IRQHandler
  .text.DAC2_IRQHandler
-                0x00003a36        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003a36                DAC2_IRQHandler
+                0x00003a2a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003a2a                DAC2_IRQHandler
  .text.HSCMP0_IRQHandler
-                0x00003a3e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003a3e                HSCMP0_IRQHandler
+                0x00003a32        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003a32                HSCMP0_IRQHandler
  .text.HSCMP1_IRQHandler
-                0x00003a46        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003a46                HSCMP1_IRQHandler
+                0x00003a3a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003a3a                HSCMP1_IRQHandler
  .text.HSCMP2_IRQHandler
-                0x00003a4e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003a4e                HSCMP2_IRQHandler
+                0x00003a42        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003a42                HSCMP2_IRQHandler
  .text.FLEXPWM0_RELOAD_ERROR_IRQHandler
-                0x00003a56        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003a56                FLEXPWM0_RELOAD_ERROR_IRQHandler
+                0x00003a4a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003a4a                FLEXPWM0_RELOAD_ERROR_IRQHandler
  .text.FLEXPWM0_FAULT_IRQHandler
-                0x00003a5e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003a5e                FLEXPWM0_FAULT_IRQHandler
+                0x00003a52        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003a52                FLEXPWM0_FAULT_IRQHandler
  .text.FLEXPWM0_SUBMODULE0_IRQHandler
-                0x00003a66        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003a66                FLEXPWM0_SUBMODULE0_IRQHandler
+                0x00003a5a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003a5a                FLEXPWM0_SUBMODULE0_IRQHandler
  .text.FLEXPWM0_SUBMODULE1_IRQHandler
-                0x00003a6e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003a6e                FLEXPWM0_SUBMODULE1_IRQHandler
+                0x00003a62        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003a62                FLEXPWM0_SUBMODULE1_IRQHandler
  .text.FLEXPWM0_SUBMODULE2_IRQHandler
-                0x00003a76        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003a76                FLEXPWM0_SUBMODULE2_IRQHandler
+                0x00003a6a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003a6a                FLEXPWM0_SUBMODULE2_IRQHandler
  .text.FLEXPWM0_SUBMODULE3_IRQHandler
-                0x00003a7e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003a7e                FLEXPWM0_SUBMODULE3_IRQHandler
+                0x00003a72        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003a72                FLEXPWM0_SUBMODULE3_IRQHandler
  .text.FLEXPWM1_RELOAD_ERROR_IRQHandler
-                0x00003a86        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003a86                FLEXPWM1_RELOAD_ERROR_IRQHandler
+                0x00003a7a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003a7a                FLEXPWM1_RELOAD_ERROR_IRQHandler
  .text.FLEXPWM1_FAULT_IRQHandler
-                0x00003a8e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003a8e                FLEXPWM1_FAULT_IRQHandler
+                0x00003a82        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003a82                FLEXPWM1_FAULT_IRQHandler
  .text.FLEXPWM1_SUBMODULE0_IRQHandler
-                0x00003a96        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003a96                FLEXPWM1_SUBMODULE0_IRQHandler
+                0x00003a8a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003a8a                FLEXPWM1_SUBMODULE0_IRQHandler
  .text.FLEXPWM1_SUBMODULE1_IRQHandler
-                0x00003a9e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003a9e                FLEXPWM1_SUBMODULE1_IRQHandler
+                0x00003a92        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003a92                FLEXPWM1_SUBMODULE1_IRQHandler
  .text.FLEXPWM1_SUBMODULE2_IRQHandler
-                0x00003aa6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003aa6                FLEXPWM1_SUBMODULE2_IRQHandler
+                0x00003a9a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003a9a                FLEXPWM1_SUBMODULE2_IRQHandler
  .text.FLEXPWM1_SUBMODULE3_IRQHandler
-                0x00003aae        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003aae                FLEXPWM1_SUBMODULE3_IRQHandler
+                0x00003aa2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003aa2                FLEXPWM1_SUBMODULE3_IRQHandler
  .text.QDC0_COMPARE_IRQHandler
-                0x00003ab6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003ab6                QDC0_COMPARE_IRQHandler
+                0x00003aaa        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003aaa                QDC0_COMPARE_IRQHandler
  .text.QDC0_HOME_IRQHandler
-                0x00003abe        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003abe                QDC0_HOME_IRQHandler
+                0x00003ab2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003ab2                QDC0_HOME_IRQHandler
  .text.QDC0_WDG_SAB_IRQHandler
-                0x00003ac6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003ac6                QDC0_WDG_SAB_IRQHandler
+                0x00003aba        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003aba                QDC0_WDG_SAB_IRQHandler
  .text.QDC0_IDX_IRQHandler
-                0x00003ace        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003ace                QDC0_IDX_IRQHandler
+                0x00003ac2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003ac2                QDC0_IDX_IRQHandler
  .text.QDC1_COMPARE_IRQHandler
-                0x00003ad6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003ad6                QDC1_COMPARE_IRQHandler
+                0x00003aca        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003aca                QDC1_COMPARE_IRQHandler
  .text.QDC1_HOME_IRQHandler
-                0x00003ade        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003ade                QDC1_HOME_IRQHandler
+                0x00003ad2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003ad2                QDC1_HOME_IRQHandler
  .text.QDC1_WDG_SAB_IRQHandler
-                0x00003ae6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003ae6                QDC1_WDG_SAB_IRQHandler
+                0x00003ada        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003ada                QDC1_WDG_SAB_IRQHandler
  .text.QDC1_IDX_IRQHandler
-                0x00003aee        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003aee                QDC1_IDX_IRQHandler
+                0x00003ae2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003ae2                QDC1_IDX_IRQHandler
  .text.ITRC0_IRQHandler
-                0x00003af6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003af6                ITRC0_IRQHandler
+                0x00003aea        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003aea                ITRC0_IRQHandler
  .text.BSP32_IRQHandler
-                0x00003afe        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003afe                BSP32_IRQHandler
+                0x00003af2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003af2                BSP32_IRQHandler
  .text.ELS_ERR_IRQHandler
-                0x00003b06        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003b06                ELS_ERR_IRQHandler
+                0x00003afa        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003afa                ELS_ERR_IRQHandler
  .text.PKC_ERR_IRQHandler
-                0x00003b0e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003b0e                PKC_ERR_IRQHandler
+                0x00003b02        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003b02                PKC_ERR_IRQHandler
  .text.ERM_SINGLE_BIT_ERROR_IRQHandler
-                0x00003b16        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003b16                ERM_SINGLE_BIT_ERROR_IRQHandler
+                0x00003b0a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003b0a                ERM_SINGLE_BIT_ERROR_IRQHandler
  .text.ERM_MULTI_BIT_ERROR_IRQHandler
-                0x00003b1e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003b1e                ERM_MULTI_BIT_ERROR_IRQHandler
+                0x00003b12        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003b12                ERM_MULTI_BIT_ERROR_IRQHandler
  .text.FMU0_IRQHandler
-                0x00003b26        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003b26                FMU0_IRQHandler
+                0x00003b1a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003b1a                FMU0_IRQHandler
  .text.ETHERNET_IRQHandler
-                0x00003b2e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003b2e                ETHERNET_IRQHandler
+                0x00003b22        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003b22                ETHERNET_IRQHandler
  .text.ETHERNET_PMT_IRQHandler
-                0x00003b36        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003b36                ETHERNET_PMT_IRQHandler
+                0x00003b2a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003b2a                ETHERNET_PMT_IRQHandler
  .text.ETHERNET_MACLP_IRQHandler
-                0x00003b3e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003b3e                ETHERNET_MACLP_IRQHandler
+                0x00003b32        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003b32                ETHERNET_MACLP_IRQHandler
  .text.SINC_FILTER_IRQHandler
-                0x00003b46        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003b46                SINC_FILTER_IRQHandler
+                0x00003b3a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003b3a                SINC_FILTER_IRQHandler
  .text.LPTMR0_IRQHandler
-                0x00003b4e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003b4e                LPTMR0_IRQHandler
+                0x00003b42        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003b42                LPTMR0_IRQHandler
  .text.LPTMR1_IRQHandler
-                0x00003b56        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003b56                LPTMR1_IRQHandler
+                0x00003b4a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003b4a                LPTMR1_IRQHandler
  .text.SCG_IRQHandler
-                0x00003b5e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003b5e                SCG_IRQHandler
+                0x00003b52        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003b52                SCG_IRQHandler
  .text.SPC_IRQHandler
-                0x00003b66        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003b66                SPC_IRQHandler
+                0x00003b5a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003b5a                SPC_IRQHandler
  .text.WUU_IRQHandler
-                0x00003b6e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003b6e                WUU_IRQHandler
+                0x00003b62        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003b62                WUU_IRQHandler
  .text.PORT_EFT_IRQHandler
-                0x00003b76        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003b76                PORT_EFT_IRQHandler
+                0x00003b6a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003b6a                PORT_EFT_IRQHandler
  .text.ETB0_IRQHandler
-                0x00003b7e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003b7e                ETB0_IRQHandler
+                0x00003b72        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003b72                ETB0_IRQHandler
  .text.Reserved166_IRQHandler
-                0x00003b86        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003b86                Reserved166_IRQHandler
+                0x00003b7a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003b7a                Reserved166_IRQHandler
  .text.Reserved167_IRQHandler
-                0x00003b8e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003b8e                Reserved167_IRQHandler
+                0x00003b82        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003b82                Reserved167_IRQHandler
  .text.WWDT0_IRQHandler
-                0x00003b96        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003b96                WWDT0_IRQHandler
+                0x00003b8a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003b8a                WWDT0_IRQHandler
  .text.WWDT1_IRQHandler
-                0x00003b9e        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003b9e                WWDT1_IRQHandler
+                0x00003b92        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003b92                WWDT1_IRQHandler
  .text.CMC0_IRQHandler
-                0x00003ba6        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003ba6                CMC0_IRQHandler
+                0x00003b9a        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003b9a                CMC0_IRQHandler
  .text.CTI0_IRQHandler
-                0x00003bae        0x8 ./startup/startup_mcxn947_cm33_core0.o
-                0x00003bae                CTI0_IRQHandler
+                0x00003ba2        0x8 ./startup/startup_mcxn947_cm33_core0.o
+                0x00003ba2                CTI0_IRQHandler
  .text.GPIO_PinWrite
-                0x00003bb6       0x36 ./source/hbridge.o
+                0x00003baa       0x36 ./source/hbridge.o
  .text.HbridgeSpeed
-                0x00003bec       0xe0 ./source/hbridge.o
-                0x00003bec                HbridgeSpeed
+                0x00003be0       0xe0 ./source/hbridge.o
+                0x00003be0                HbridgeSpeed
  .text.HbridgeBrake
-                0x00003ccc       0x54 ./source/hbridge.o
-                0x00003ccc                HbridgeBrake
+                0x00003cc0       0x54 ./source/hbridge.o
+                0x00003cc0                HbridgeBrake
  .text.GPIO_PinRead
-                0x00003d20       0x24 ./source/main.o
+                0x00003d14       0x24 ./source/main.o
  .text.read_sensors
-                0x00003d44       0xa4 ./source/main.o
-                0x00003d44                read_sensors
+                0x00003d38       0xa4 ./source/main.o
+                0x00003d38                read_sensors
  .text.detect_track
-                0x00003de8       0x5a ./source/main.o
-                0x00003de8                detect_track
+                0x00003ddc       0x5a ./source/main.o
+                0x00003ddc                detect_track
  .text.center_on_line
-                0x00003e42       0x36 ./source/main.o
+                0x00003e36       0x36 ./source/main.o
  .text.HardFault_Handler
-                0x00003e78       0x36 ./source/semihost_hardfault.o
-                0x00003e78                HardFault_Handler
+                0x00003e6c       0x36 ./source/semihost_hardfault.o
+                0x00003e6c                HardFault_Handler
  .text.CLOCK_GetPll0OutFreq
-                0x00003eae       0x88 ./drivers/fsl_clock.o
-                0x00003eae                CLOCK_GetPll0OutFreq
+                0x00003ea2       0x88 ./drivers/fsl_clock.o
+                0x00003ea2                CLOCK_GetPll0OutFreq
  .text.DelayLoop
-                0x00003f36       0x20 ./drivers/fsl_common_arm.o
+                0x00003f2a       0x20 ./drivers/fsl_common_arm.o
  .text.CLOCK_EnableClock
-                0x00003f56       0x8c ./drivers/fsl_ctimer.o
+                0x00003f4a       0x8c ./drivers/fsl_ctimer.o
  .text.EnableIRQ
-                0x00003fe2       0x32 ./drivers/fsl_ctimer.o
+                0x00003fd6       0x32 ./drivers/fsl_ctimer.o
  .text.CTIMER_GetStatusFlags
-                0x00004014       0x18 ./drivers/fsl_ctimer.o
+                0x00004008       0x18 ./drivers/fsl_ctimer.o
  .text.CTIMER_ClearStatusFlags
-                0x0000402c       0x1c ./drivers/fsl_ctimer.o
+                0x00004020       0x1c ./drivers/fsl_ctimer.o
  .text.CTIMER0_DriverIRQHandler
-                0x00004048        0xe ./drivers/fsl_ctimer.o
-                0x00004048                CTIMER0_DriverIRQHandler
+                0x0000403c        0xe ./drivers/fsl_ctimer.o
+                0x0000403c                CTIMER0_DriverIRQHandler
  .text.CTIMER1_DriverIRQHandler
-                0x00004056        0xe ./drivers/fsl_ctimer.o
-                0x00004056                CTIMER1_DriverIRQHandler
+                0x0000404a        0xe ./drivers/fsl_ctimer.o
+                0x0000404a                CTIMER1_DriverIRQHandler
  .text.CTIMER2_DriverIRQHandler
-                0x00004064        0xe ./drivers/fsl_ctimer.o
-                0x00004064                CTIMER2_DriverIRQHandler
+                0x00004058        0xe ./drivers/fsl_ctimer.o
+                0x00004058                CTIMER2_DriverIRQHandler
  .text.CTIMER3_DriverIRQHandler
-                0x00004072        0xe ./drivers/fsl_ctimer.o
-                0x00004072                CTIMER3_DriverIRQHandler
+                0x00004066        0xe ./drivers/fsl_ctimer.o
+                0x00004066                CTIMER3_DriverIRQHandler
  .text.CTIMER4_DriverIRQHandler
-                0x00004080        0xe ./drivers/fsl_ctimer.o
-                0x00004080                CTIMER4_DriverIRQHandler
+                0x00004074        0xe ./drivers/fsl_ctimer.o
+                0x00004074                CTIMER4_DriverIRQHandler
  .text.CLOCK_EnableClock
-                0x0000408e       0x8c ./drivers/fsl_edma.o
+                0x00004082       0x8c ./drivers/fsl_edma.o
  .text.RESET_ReleasePeripheralReset
-                0x0000411a       0x16 ./drivers/fsl_edma.o
+                0x0000410e       0x16 ./drivers/fsl_edma.o
  .text.EDMA_0_CH0_DriverIRQHandler
-                0x00004130       0x10 ./drivers/fsl_edma_soc.o
-                0x00004130                EDMA_0_CH0_DriverIRQHandler
+                0x00004124       0x10 ./drivers/fsl_edma_soc.o
+                0x00004124                EDMA_0_CH0_DriverIRQHandler
  .text.EDMA_0_CH1_DriverIRQHandler
-                0x00004140       0x10 ./drivers/fsl_edma_soc.o
-                0x00004140                EDMA_0_CH1_DriverIRQHandler
+                0x00004134       0x10 ./drivers/fsl_edma_soc.o
+                0x00004134                EDMA_0_CH1_DriverIRQHandler
  .text.EDMA_0_CH2_DriverIRQHandler
-                0x00004150       0x10 ./drivers/fsl_edma_soc.o
-                0x00004150                EDMA_0_CH2_DriverIRQHandler
+                0x00004144       0x10 ./drivers/fsl_edma_soc.o
+                0x00004144                EDMA_0_CH2_DriverIRQHandler
  .text.EDMA_0_CH3_DriverIRQHandler
-                0x00004160       0x10 ./drivers/fsl_edma_soc.o
-                0x00004160                EDMA_0_CH3_DriverIRQHandler
+                0x00004154       0x10 ./drivers/fsl_edma_soc.o
+                0x00004154                EDMA_0_CH3_DriverIRQHandler
  .text.EDMA_0_CH4_DriverIRQHandler
-                0x00004170       0x10 ./drivers/fsl_edma_soc.o
-                0x00004170                EDMA_0_CH4_DriverIRQHandler
+                0x00004164       0x10 ./drivers/fsl_edma_soc.o
+                0x00004164                EDMA_0_CH4_DriverIRQHandler
  .text.EDMA_0_CH5_DriverIRQHandler
-                0x00004180       0x10 ./drivers/fsl_edma_soc.o
-                0x00004180                EDMA_0_CH5_DriverIRQHandler
+                0x00004174       0x10 ./drivers/fsl_edma_soc.o
+                0x00004174                EDMA_0_CH5_DriverIRQHandler
  .text.EDMA_0_CH6_DriverIRQHandler
-                0x00004190       0x10 ./drivers/fsl_edma_soc.o
-                0x00004190                EDMA_0_CH6_DriverIRQHandler
+                0x00004184       0x10 ./drivers/fsl_edma_soc.o
+                0x00004184                EDMA_0_CH6_DriverIRQHandler
  .text.EDMA_0_CH7_DriverIRQHandler
-                0x000041a0       0x10 ./drivers/fsl_edma_soc.o
-                0x000041a0                EDMA_0_CH7_DriverIRQHandler
+                0x00004194       0x10 ./drivers/fsl_edma_soc.o
+                0x00004194                EDMA_0_CH7_DriverIRQHandler
  .text.EDMA_0_CH8_DriverIRQHandler
-                0x000041b0       0x10 ./drivers/fsl_edma_soc.o
-                0x000041b0                EDMA_0_CH8_DriverIRQHandler
+                0x000041a4       0x10 ./drivers/fsl_edma_soc.o
+                0x000041a4                EDMA_0_CH8_DriverIRQHandler
  .text.EDMA_0_CH9_DriverIRQHandler
-                0x000041c0       0x10 ./drivers/fsl_edma_soc.o
-                0x000041c0                EDMA_0_CH9_DriverIRQHandler
+                0x000041b4       0x10 ./drivers/fsl_edma_soc.o
+                0x000041b4                EDMA_0_CH9_DriverIRQHandler
  .text.EDMA_0_CH10_DriverIRQHandler
-                0x000041d0       0x10 ./drivers/fsl_edma_soc.o
-                0x000041d0                EDMA_0_CH10_DriverIRQHandler
+                0x000041c4       0x10 ./drivers/fsl_edma_soc.o
+                0x000041c4                EDMA_0_CH10_DriverIRQHandler
  .text.EDMA_0_CH11_DriverIRQHandler
-                0x000041e0       0x10 ./drivers/fsl_edma_soc.o
-                0x000041e0                EDMA_0_CH11_DriverIRQHandler
+                0x000041d4       0x10 ./drivers/fsl_edma_soc.o
+                0x000041d4                EDMA_0_CH11_DriverIRQHandler
  .text.EDMA_0_CH12_DriverIRQHandler
-                0x000041f0       0x10 ./drivers/fsl_edma_soc.o
-                0x000041f0                EDMA_0_CH12_DriverIRQHandler
+                0x000041e4       0x10 ./drivers/fsl_edma_soc.o
+                0x000041e4                EDMA_0_CH12_DriverIRQHandler
  .text.EDMA_0_CH13_DriverIRQHandler
-                0x00004200       0x10 ./drivers/fsl_edma_soc.o
-                0x00004200                EDMA_0_CH13_DriverIRQHandler
+                0x000041f4       0x10 ./drivers/fsl_edma_soc.o
+                0x000041f4                EDMA_0_CH13_DriverIRQHandler
  .text.EDMA_0_CH14_DriverIRQHandler
-                0x00004210       0x10 ./drivers/fsl_edma_soc.o
-                0x00004210                EDMA_0_CH14_DriverIRQHandler
+                0x00004204       0x10 ./drivers/fsl_edma_soc.o
+                0x00004204                EDMA_0_CH14_DriverIRQHandler
  .text.EDMA_0_CH15_DriverIRQHandler
-                0x00004220       0x10 ./drivers/fsl_edma_soc.o
-                0x00004220                EDMA_0_CH15_DriverIRQHandler
+                0x00004214       0x10 ./drivers/fsl_edma_soc.o
+                0x00004214                EDMA_0_CH15_DriverIRQHandler
  .text.EDMA_1_CH0_DriverIRQHandler
-                0x00004230       0x10 ./drivers/fsl_edma_soc.o
-                0x00004230                EDMA_1_CH0_DriverIRQHandler
+                0x00004224       0x10 ./drivers/fsl_edma_soc.o
+                0x00004224                EDMA_1_CH0_DriverIRQHandler
  .text.EDMA_1_CH1_DriverIRQHandler
-                0x00004240       0x10 ./drivers/fsl_edma_soc.o
-                0x00004240                EDMA_1_CH1_DriverIRQHandler
+                0x00004234       0x10 ./drivers/fsl_edma_soc.o
+                0x00004234                EDMA_1_CH1_DriverIRQHandler
  .text.EDMA_1_CH2_DriverIRQHandler
-                0x00004250       0x10 ./drivers/fsl_edma_soc.o
-                0x00004250                EDMA_1_CH2_DriverIRQHandler
+                0x00004244       0x10 ./drivers/fsl_edma_soc.o
+                0x00004244                EDMA_1_CH2_DriverIRQHandler
  .text.EDMA_1_CH3_DriverIRQHandler
-                0x00004260       0x10 ./drivers/fsl_edma_soc.o
-                0x00004260                EDMA_1_CH3_DriverIRQHandler
+                0x00004254       0x10 ./drivers/fsl_edma_soc.o
+                0x00004254                EDMA_1_CH3_DriverIRQHandler
  .text.EDMA_1_CH4_DriverIRQHandler
-                0x00004270       0x10 ./drivers/fsl_edma_soc.o
-                0x00004270                EDMA_1_CH4_DriverIRQHandler
+                0x00004264       0x10 ./drivers/fsl_edma_soc.o
+                0x00004264                EDMA_1_CH4_DriverIRQHandler
  .text.EDMA_1_CH5_DriverIRQHandler
-                0x00004280       0x10 ./drivers/fsl_edma_soc.o
-                0x00004280                EDMA_1_CH5_DriverIRQHandler
+                0x00004274       0x10 ./drivers/fsl_edma_soc.o
+                0x00004274                EDMA_1_CH5_DriverIRQHandler
  .text.EDMA_1_CH6_DriverIRQHandler
-                0x00004290       0x10 ./drivers/fsl_edma_soc.o
-                0x00004290                EDMA_1_CH6_DriverIRQHandler
+                0x00004284       0x10 ./drivers/fsl_edma_soc.o
+                0x00004284                EDMA_1_CH6_DriverIRQHandler
  .text.EDMA_1_CH7_DriverIRQHandler
-                0x000042a0       0x10 ./drivers/fsl_edma_soc.o
-                0x000042a0                EDMA_1_CH7_DriverIRQHandler
+                0x00004294       0x10 ./drivers/fsl_edma_soc.o
+                0x00004294                EDMA_1_CH7_DriverIRQHandler
  .text.EDMA_1_CH8_DriverIRQHandler
-                0x000042b0       0x10 ./drivers/fsl_edma_soc.o
-                0x000042b0                EDMA_1_CH8_DriverIRQHandler
+                0x000042a4       0x10 ./drivers/fsl_edma_soc.o
+                0x000042a4                EDMA_1_CH8_DriverIRQHandler
  .text.EDMA_1_CH9_DriverIRQHandler
-                0x000042c0       0x10 ./drivers/fsl_edma_soc.o
-                0x000042c0                EDMA_1_CH9_DriverIRQHandler
+                0x000042b4       0x10 ./drivers/fsl_edma_soc.o
+                0x000042b4                EDMA_1_CH9_DriverIRQHandler
  .text.EDMA_1_CH10_DriverIRQHandler
-                0x000042d0       0x10 ./drivers/fsl_edma_soc.o
-                0x000042d0                EDMA_1_CH10_DriverIRQHandler
+                0x000042c4       0x10 ./drivers/fsl_edma_soc.o
+                0x000042c4                EDMA_1_CH10_DriverIRQHandler
  .text.EDMA_1_CH11_DriverIRQHandler
-                0x000042e0       0x10 ./drivers/fsl_edma_soc.o
-                0x000042e0                EDMA_1_CH11_DriverIRQHandler
+                0x000042d4       0x10 ./drivers/fsl_edma_soc.o
+                0x000042d4                EDMA_1_CH11_DriverIRQHandler
  .text.EDMA_1_CH12_DriverIRQHandler
-                0x000042f0       0x10 ./drivers/fsl_edma_soc.o
-                0x000042f0                EDMA_1_CH12_DriverIRQHandler
+                0x000042e4       0x10 ./drivers/fsl_edma_soc.o
+                0x000042e4                EDMA_1_CH12_DriverIRQHandler
  .text.EDMA_1_CH13_DriverIRQHandler
-                0x00004300       0x10 ./drivers/fsl_edma_soc.o
-                0x00004300                EDMA_1_CH13_DriverIRQHandler
+                0x000042f4       0x10 ./drivers/fsl_edma_soc.o
+                0x000042f4                EDMA_1_CH13_DriverIRQHandler
  .text.EDMA_1_CH14_DriverIRQHandler
-                0x00004310       0x10 ./drivers/fsl_edma_soc.o
-                0x00004310                EDMA_1_CH14_DriverIRQHandler
+                0x00004304       0x10 ./drivers/fsl_edma_soc.o
+                0x00004304                EDMA_1_CH14_DriverIRQHandler
  .text.EDMA_1_CH15_DriverIRQHandler
-                0x00004320       0x10 ./drivers/fsl_edma_soc.o
-                0x00004320                EDMA_1_CH15_DriverIRQHandler
+                0x00004314       0x10 ./drivers/fsl_edma_soc.o
+                0x00004314                EDMA_1_CH15_DriverIRQHandler
  .text.CLOCK_EnableClock
-                0x00004330       0x8c ./drivers/fsl_gpio.o
+                0x00004324       0x8c ./drivers/fsl_gpio.o
  .text.CLOCK_DisableClock
-                0x000043bc       0xb0 ./drivers/fsl_gpio.o
+                0x000043b0       0xb0 ./drivers/fsl_gpio.o
  .text.GPIO_PinWrite
-                0x0000446c       0x36 ./drivers/fsl_gpio.o
+                0x00004460       0x36 ./drivers/fsl_gpio.o
  .text.LP_FLEXCOMM0_DriverIRQHandler
-                0x000044a2        0xe ./drivers/fsl_lpflexcomm.o
-                0x000044a2                LP_FLEXCOMM0_DriverIRQHandler
+                0x00004496        0xe ./drivers/fsl_lpflexcomm.o
+                0x00004496                LP_FLEXCOMM0_DriverIRQHandler
  .text.LP_FLEXCOMM1_DriverIRQHandler
-                0x000044b0        0xe ./drivers/fsl_lpflexcomm.o
-                0x000044b0                LP_FLEXCOMM1_DriverIRQHandler
+                0x000044a4        0xe ./drivers/fsl_lpflexcomm.o
+                0x000044a4                LP_FLEXCOMM1_DriverIRQHandler
  .text.LP_FLEXCOMM2_DriverIRQHandler
-                0x000044be        0xe ./drivers/fsl_lpflexcomm.o
-                0x000044be                LP_FLEXCOMM2_DriverIRQHandler
+                0x000044b2        0xe ./drivers/fsl_lpflexcomm.o
+                0x000044b2                LP_FLEXCOMM2_DriverIRQHandler
  .text.LP_FLEXCOMM3_DriverIRQHandler
-                0x000044cc        0xe ./drivers/fsl_lpflexcomm.o
-                0x000044cc                LP_FLEXCOMM3_DriverIRQHandler
+                0x000044c0        0xe ./drivers/fsl_lpflexcomm.o
+                0x000044c0                LP_FLEXCOMM3_DriverIRQHandler
  .text.LP_FLEXCOMM4_DriverIRQHandler
-                0x000044da        0xe ./drivers/fsl_lpflexcomm.o
-                0x000044da                LP_FLEXCOMM4_DriverIRQHandler
+                0x000044ce        0xe ./drivers/fsl_lpflexcomm.o
+                0x000044ce                LP_FLEXCOMM4_DriverIRQHandler
  .text.LP_FLEXCOMM5_DriverIRQHandler
-                0x000044e8        0xe ./drivers/fsl_lpflexcomm.o
-                0x000044e8                LP_FLEXCOMM5_DriverIRQHandler
+                0x000044dc        0xe ./drivers/fsl_lpflexcomm.o
+                0x000044dc                LP_FLEXCOMM5_DriverIRQHandler
  .text.LP_FLEXCOMM6_DriverIRQHandler
-                0x000044f6        0xe ./drivers/fsl_lpflexcomm.o
-                0x000044f6                LP_FLEXCOMM6_DriverIRQHandler
+                0x000044ea        0xe ./drivers/fsl_lpflexcomm.o
+                0x000044ea                LP_FLEXCOMM6_DriverIRQHandler
  .text.LP_FLEXCOMM7_DriverIRQHandler
-                0x00004504        0xe ./drivers/fsl_lpflexcomm.o
-                0x00004504                LP_FLEXCOMM7_DriverIRQHandler
+                0x000044f8        0xe ./drivers/fsl_lpflexcomm.o
+                0x000044f8                LP_FLEXCOMM7_DriverIRQHandler
  .text.LP_FLEXCOMM8_DriverIRQHandler
-                0x00004512        0xe ./drivers/fsl_lpflexcomm.o
-                0x00004512                LP_FLEXCOMM8_DriverIRQHandler
+                0x00004506        0xe ./drivers/fsl_lpflexcomm.o
+                0x00004506                LP_FLEXCOMM8_DriverIRQHandler
  .text.LP_FLEXCOMM9_DriverIRQHandler
-                0x00004520        0xe ./drivers/fsl_lpflexcomm.o
-                0x00004520                LP_FLEXCOMM9_DriverIRQHandler
+                0x00004514        0xe ./drivers/fsl_lpflexcomm.o
+                0x00004514                LP_FLEXCOMM9_DriverIRQHandler
  .text.RESET_PeripheralReset
-                0x0000452e       0x1c ./drivers/fsl_reset.o
-                0x0000452e                RESET_PeripheralReset
+                0x00004522       0x1c ./drivers/fsl_reset.o
+                0x00004522                RESET_PeripheralReset
  .text.SPC_GetActiveModeBandgapMode
-                0x0000454a       0x22 ./drivers/fsl_spc.o
+                0x0000453e       0x22 ./drivers/fsl_spc.o
  .text.SPC_GetActiveModeVoltageDetectStatus
-                0x0000456c       0x22 ./drivers/fsl_spc.o
+                0x00004560       0x22 ./drivers/fsl_spc.o
  .text.SPC_GetActiveModeCoreLDOVDDVoltageLevel
-                0x0000458e       0x22 ./drivers/fsl_spc.o
+                0x00004582       0x22 ./drivers/fsl_spc.o
  .text.SPC_GetActiveModeCoreLDODriveStrength
-                0x000045b0       0x22 ./drivers/fsl_spc.o
+                0x000045a4       0x22 ./drivers/fsl_spc.o
  .text.SPC_SetActiveModeDCDCRegulatorVoltageLevel
-                0x000045d2       0x32 ./drivers/fsl_spc.o
+                0x000045c6       0x32 ./drivers/fsl_spc.o
  .text.SPC_SetActiveModeCoreLDORegulatorVoltageLevel
-                0x00004604       0x60 ./drivers/fsl_spc.o
-                0x00004604                SPC_SetActiveModeCoreLDORegulatorVoltageLevel
+                0x000045f8       0x60 ./drivers/fsl_spc.o
+                0x000045f8                SPC_SetActiveModeCoreLDORegulatorVoltageLevel
  .text.SPC_SetActiveModeCoreLDORegulatorDriveStrength
-                0x00004664       0x5e ./drivers/fsl_spc.o
-                0x00004664                SPC_SetActiveModeCoreLDORegulatorDriveStrength
+                0x00004658       0x5e ./drivers/fsl_spc.o
+                0x00004658                SPC_SetActiveModeCoreLDORegulatorDriveStrength
  .text.SPC_SetActiveModeDCDCRegulatorDriveStrength
-                0x000046c2       0x48 ./drivers/fsl_spc.o
-                0x000046c2                SPC_SetActiveModeDCDCRegulatorDriveStrength
+                0x000046b6       0x48 ./drivers/fsl_spc.o
+                0x000046b6                SPC_SetActiveModeDCDCRegulatorDriveStrength
  .text.SystemInitHook
-                0x0000470a        0xe ./device/system_MCXN947_cm33_core0.o
-                0x0000470a                SystemInitHook
+                0x000046fe        0xe ./device/system_MCXN947_cm33_core0.o
+                0x000046fe                SystemInitHook
  .text.DbgConsole_Error
-                0x00004718       0x10 ./board/board.o
+                0x0000470c       0x10 ./board/board.o
  .text.CLOCK_EnableClock
-                0x00004728       0x8c ./board/clock_config.o
+                0x0000471c       0x8c ./board/clock_config.o
  .text.BOARD_InitBootClocks
-                0x000047b4        0xc ./board/clock_config.o
-                0x000047b4                BOARD_InitBootClocks
+                0x000047a8        0xc ./board/clock_config.o
+                0x000047a8                BOARD_InitBootClocks
  .text.BOARD_InitHardware
-                0x000047c0       0x36 ./board/hardware_init.o
-                0x000047c0                BOARD_InitHardware
+                0x000047b4       0x36 ./board/hardware_init.o
+                0x000047b4                BOARD_InitHardware
  .text.EnableIRQ
-                0x000047f6       0x32 ./board/peripherals.o
+                0x000047ea       0x32 ./board/peripherals.o
  .text.CTIMER_StartTimer
-                0x00004828       0x20 ./board/peripherals.o
+                0x0000481c       0x20 ./board/peripherals.o
  .text.GPIO0_init
-                0x00004848       0x14 ./board/peripherals.o
+                0x0000483c       0x14 ./board/peripherals.o
  .text.BOARD_InitPeripherals_CommonPostInit
-                0x0000485c       0x32 ./board/peripherals.o
+                0x00004850       0x32 ./board/peripherals.o
  .text.BOARD_InitBootPeripherals
-                0x0000488e        0xc ./board/peripherals.o
-                0x0000488e                BOARD_InitBootPeripherals
+                0x00004882        0xc ./board/peripherals.o
+                0x00004882                BOARD_InitBootPeripherals
  .text.CLOCK_EnableClock
-                0x0000489a       0x8c ./board/pin_mux.o
+                0x0000488e       0x8c ./board/pin_mux.o
  .text.PORT_SetPinMux
-                0x00004926       0x3e ./board/pin_mux.o
+                0x0000491a       0x3e ./board/pin_mux.o
  .text.BOARD_InitBootPins
-                0x00004964        0xc ./board/pin_mux.o
-                0x00004964                BOARD_InitBootPins
- .text.__main   0x00004970        0xe C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(_cr__main.o)
-                0x00004970                __CR_SEMIHOST
-                0x00004970                __main
- .text.memset   0x0000497e        0x4 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(memset.o)
-                0x0000497e                memset
- .text.free     0x00004982       0x30 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(alloc.o)
-                0x00004982                free
+                0x00004958        0xc ./board/pin_mux.o
+                0x00004958                BOARD_InitBootPins
+ .text.__main   0x00004964        0xe C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(_cr__main.o)
+                0x00004964                __CR_SEMIHOST
+                0x00004964                __main
+ .text.memset   0x00004972        0x4 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(memset.o)
+                0x00004972                memset
+ .text.free     0x00004976       0x30 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(alloc.o)
+                0x00004976                free
  .text.no_fp_display
-                0x000049b2        0x4 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(printf.o)
- .text.setvbuf  0x000049b6       0x3e C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(setvbuf.o)
-                0x000049b6                setvbuf
- .text.strlen   0x000049f4       0x4e C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(strlen.o)
-                0x000049f4                strlen
+                0x000049a6        0x4 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(printf.o)
+ .text.setvbuf  0x000049aa       0x3e C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(setvbuf.o)
+                0x000049aa                setvbuf
+ .text.strlen   0x000049e8       0x4e C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(strlen.o)
+                0x000049e8                strlen
  .text._deferredlazyseek
-                0x00004a42       0x40 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_deferredlazyseek.o)
-                0x00004a42                _deferredlazyseek
+                0x00004a36       0x40 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_deferredlazyseek.o)
+                0x00004a36                _deferredlazyseek
  .text.__flsbuf
-                0x00004a82      0x12a C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_deferredlazyseek.o)
-                0x00004a82                __flsbuf
- .text._fdopen  0x00004bac       0x68 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_fdopen.o)
-                0x00004bac                _fdopen
- .text._fflush  0x00004c14       0x52 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_fflush.o)
-                0x00004c14                _fflush
- .text.fclose   0x00004c66       0x58 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(fclose.o)
-                0x00004c66                fclose
- .text.remove   0x00004cbe       0x14 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(remove.o)
-                0x00004cbe                remove
+                0x00004a76      0x12a C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_deferredlazyseek.o)
+                0x00004a76                __flsbuf
+ .text._fdopen  0x00004ba0       0x68 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_fdopen.o)
+                0x00004ba0                _fdopen
+ .text._fflush  0x00004c08       0x52 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_fflush.o)
+                0x00004c08                _fflush
+ .text.fclose   0x00004c5a       0x58 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(fclose.o)
+                0x00004c5a                fclose
+ .text.remove   0x00004cb2       0x14 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(remove.o)
+                0x00004cb2                remove
  .text._do_fflush
-                0x00004cd2       0x40 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_do_fflush.o)
-                0x00004cd2                _do_fflush
+                0x00004cc6       0x40 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_do_fflush.o)
+                0x00004cc6                _do_fflush
  .text.__aeabi_division_uldivmod
-                0x00004d12      0x174 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v8-m.main+fp/hard\libcr_eabihelpers.a(division_64.o)
-                0x00004d12                __aeabi_uldivmod
-                0x00004d16                __bhs_ldivmod1
+                0x00004d06      0x174 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v8-m.main+fp/hard\libcr_eabihelpers.a(division_64.o)
+                0x00004d06                __aeabi_uldivmod
+                0x00004d0a                __bhs_ldivmod1
  .text.__aeabi_division_idiv0
-                0x00004e86        0x2 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v8-m.main+fp/hard\libcr_eabihelpers.a(division_idiv0.o)
-                0x00004e86                __aeabi_idiv0
+                0x00004e7a        0x2 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v8-m.main+fp/hard\libcr_eabihelpers.a(division_idiv0.o)
+                0x00004e7a                __aeabi_idiv0
  .text.__aeabi_f2ulz
-                0x00004e88       0x3e C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v8-m.main+fp/hard\libcr_eabihelpers.a(float.o)
-                0x00004e88                __aeabi_f2ulz
+                0x00004e7c       0x3e C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v8-m.main+fp/hard\libcr_eabihelpers.a(float.o)
+                0x00004e7c                __aeabi_f2ulz
  .text.__aeabi_memset_lowlevel
-                0x00004ec6       0x32 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v8-m.main+fp/hard\libcr_eabihelpers.a(memcpy.o)
-                0x00004ec6                __aeabi_lowlevel_memset
+                0x00004eba       0x32 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v8-m.main+fp/hard\libcr_eabihelpers.a(memcpy.o)
+                0x00004eba                __aeabi_lowlevel_memset
  .text.__sys_close
-                0x00004ef8        0xc C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(__sys_close.o)
-                0x00004ef8                __sys_close
+                0x00004eec        0xc C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(__sys_close.o)
+                0x00004eec                __sys_close
  .text.__sys_flen
-                0x00004f04        0xc C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(__sys_flen.o)
-                0x00004f04                __sys_flen
+                0x00004ef8        0xc C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(__sys_flen.o)
+                0x00004ef8                __sys_flen
  .text.__sys_istty
-                0x00004f10        0xc C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(__sys_istty.o)
-                0x00004f10                __sys_istty
+                0x00004f04        0xc C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(__sys_istty.o)
+                0x00004f04                __sys_istty
  .text.__sys_remove
-                0x00004f1c        0xc C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(__sys_remove.o)
-                0x00004f1c                __sys_remove
+                0x00004f10        0xc C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(__sys_remove.o)
+                0x00004f10                __sys_remove
  .text.__sys_seek
-                0x00004f28        0xc C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(__sys_seek.o)
-                0x00004f28                __sys_seek
+                0x00004f1c        0xc C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(__sys_seek.o)
+                0x00004f1c                __sys_seek
  .text.__sys_tmpnam
-                0x00004f34        0xc C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(__sys_tmpnam.o)
-                0x00004f34                __sys_tmpnam
+                0x00004f28        0xc C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(__sys_tmpnam.o)
+                0x00004f28                __sys_tmpnam
  .text.__sys_write
-                0x00004f40        0xc C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(__sys_write.o)
-                0x00004f40                __sys_write
+                0x00004f34        0xc C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(__sys_write.o)
+                0x00004f34                __sys_write
  *(SORT_BY_ALIGNMENT(.rodata) SORT_BY_ALIGNMENT(.rodata.*) SORT_BY_ALIGNMENT(.constdata) SORT_BY_ALIGNMENT(.constdata.*))
  .rodata.__assertion_failed.str1.4
-                0x00004f4c      0x491 ./utilities/fsl_assert.o
+                0x00004f40      0x491 ./utilities/fsl_assert.o
                                  0x14 (size before relaxing)
- *fill*         0x000053dd        0x3 ff
- .rodata        0x000053e0       0x18 ./source/main.o
+ *fill*         0x000053d1        0x3 ff
+ .rodata        0x000053d4       0x18 ./source/main.o
  .rodata.SDK_DelayAtLeastUs.str1.4
-                0x000053f8       0x2b ./drivers/fsl_common_arm.o
+                0x000053ec       0x2b ./drivers/fsl_common_arm.o
  .rodata.s_ctimerBases
-                0x000053f8       0x14 ./drivers/fsl_ctimer.o
+                0x000053ec       0x14 ./drivers/fsl_ctimer.o
  .rodata.s_ctimerClocks
-                0x0000540c        0xa ./drivers/fsl_ctimer.o
- *fill*         0x00005416        0x2 ff
+                0x00005400        0xa ./drivers/fsl_ctimer.o
+ *fill*         0x0000540a        0x2 ff
  .rodata.s_ctimerResets
-                0x00005418       0x14 ./drivers/fsl_ctimer.o
+                0x0000540c       0x14 ./drivers/fsl_ctimer.o
  .rodata.s_ctimerIRQ
-                0x0000542c        0xa ./drivers/fsl_ctimer.o
+                0x00005420        0xa ./drivers/fsl_ctimer.o
  .rodata.CTIMER_GetInstance.str1.4
-                0x00005436       0x2e ./drivers/fsl_ctimer.o
+                0x0000542a       0x2e ./drivers/fsl_ctimer.o
  .rodata.CTIMER_Init.str1.4
-                0x00005436       0x21 ./drivers/fsl_ctimer.o
+                0x0000542a       0x21 ./drivers/fsl_ctimer.o
  .rodata.CTIMER_UpdatePwmDutycycle.str1.4
-                0x00005436       0x2c ./drivers/fsl_ctimer.o
+                0x0000542a       0x2c ./drivers/fsl_ctimer.o
  .rodata.EDMA_SetChannelMux.str1.4
-                0x00005436       0x4e ./drivers/fsl_edma.o
+                0x0000542a       0x4e ./drivers/fsl_edma.o
  .rodata.EDMA_EnableChannelMasterIDReplication.str1.4
-                0x00005436       0x4e ./drivers/fsl_edma.o
+                0x0000542a       0x4e ./drivers/fsl_edma.o
  .rodata.EDMA_SetChannelSecurityLevel.str1.4
-                0x00005436       0x4e ./drivers/fsl_edma.o
+                0x0000542a       0x4e ./drivers/fsl_edma.o
  .rodata.EDMA_SetChannelProtectionLevel.str1.4
-                0x00005436       0x4e ./drivers/fsl_edma.o
- *fill*         0x00005436        0x2 ff
+                0x0000542a       0x4e ./drivers/fsl_edma.o
+ *fill*         0x0000542a        0x2 ff
  .rodata.s_edmaBases
-                0x00005438        0x8 ./drivers/fsl_edma.o
+                0x0000542c        0x8 ./drivers/fsl_edma.o
  .rodata.s_edmaClockName
-                0x00005440        0x4 ./drivers/fsl_edma.o
+                0x00005434        0x4 ./drivers/fsl_edma.o
  .rodata.s_edmaResets
-                0x00005444        0x8 ./drivers/fsl_edma.o
+                0x00005438        0x8 ./drivers/fsl_edma.o
  .rodata.EDMA_GetInstance.str1.4
-                0x0000544c       0x33 ./drivers/fsl_edma.o
+                0x00005440       0x33 ./drivers/fsl_edma.o
  .rodata.EDMA_Init.str1.4
-                0x0000544c       0x20 ./drivers/fsl_edma.o
+                0x00005440       0x20 ./drivers/fsl_edma.o
  .rodata.EDMA_InitChannel.str1.4
-                0x0000544c       0x27 ./drivers/fsl_edma.o
+                0x00005440       0x27 ./drivers/fsl_edma.o
  .rodata.EDMA_SetChannelPreemptionConfig.str1.4
-                0x0000544c       0x70 ./drivers/fsl_edma.o
+                0x00005440       0x70 ./drivers/fsl_edma.o
  .rodata.EDMA_HandleIRQ.str1.4
-                0x0000544c       0x21 ./drivers/fsl_edma.o
+                0x00005440       0x21 ./drivers/fsl_edma.o
  .rodata.s_gpioBases
-                0x0000544c       0x18 ./drivers/fsl_gpio.o
+                0x00005440       0x18 ./drivers/fsl_gpio.o
  .rodata.s_gpioClockName
-                0x00005464        0xa ./drivers/fsl_gpio.o
+                0x00005458        0xa ./drivers/fsl_gpio.o
  .rodata.GPIO_GetInstance.str1.4
-                0x0000546e       0x34 ./drivers/fsl_gpio.o
+                0x00005462       0x34 ./drivers/fsl_gpio.o
  .rodata.GPIO_PortClockEnable.str1.4
-                0x0000546e       0x38 ./drivers/fsl_gpio.o
+                0x00005462       0x38 ./drivers/fsl_gpio.o
  .rodata.GPIO_PinInit.str1.4
-                0x0000546e       0x20 ./drivers/fsl_gpio.o
- *fill*         0x0000546e        0x2 ff
+                0x00005462       0x20 ./drivers/fsl_gpio.o
+ *fill*         0x00005462        0x2 ff
  .rodata.s_lpflexcommBase
-                0x00005470       0x28 ./drivers/fsl_lpflexcomm.o
+                0x00005464       0x28 ./drivers/fsl_lpflexcomm.o
  .rodata.RESET_SetPeripheralReset.str1.4
-                0x00005498       0x1e ./drivers/fsl_reset.o
+                0x0000548c       0x1e ./drivers/fsl_reset.o
  .rodata.RESET_ClearPeripheralReset.str1.4
-                0x00005498       0x1e ./drivers/fsl_reset.o
+                0x0000548c       0x1e ./drivers/fsl_reset.o
  .rodata.SPC_SetSRAMOperateVoltage.str1.4
-                0x00005498       0x1f ./drivers/fsl_spc.o
+                0x0000548c       0x1f ./drivers/fsl_spc.o
  .rodata.SPC_SetActiveModeCoreLDORegulatorConfig.str1.4
-                0x00005498       0x1f ./drivers/fsl_spc.o
+                0x0000548c       0x1f ./drivers/fsl_spc.o
  .rodata.SPC_SetActiveModeDCDCRegulatorConfig.str1.4
-                0x00005498       0x20 ./drivers/fsl_spc.o
- .rodata        0x00005498       0x22 ./board/clock_config.o
- *fill*         0x000054ba        0x2 ff
+                0x0000548c       0x20 ./drivers/fsl_spc.o
+ .rodata        0x0000548c       0x22 ./board/clock_config.o
+ *fill*         0x000054ae        0x2 ff
  .rodata.CTIMER0_config
-                0x000054bc        0x8 ./board/peripherals.o
-                0x000054bc                CTIMER0_config
+                0x000054b0        0x8 ./board/peripherals.o
+                0x000054b0                CTIMER0_config
  .rodata.PORT_SetPinConfig.str1.4
-                0x000054c4       0x55 ./board/pin_mux.o
+                0x000054b8       0x55 ./board/pin_mux.o
  .rodata.__num_Ciob_streams
-                0x000054c4        0x4 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(__ciob.o)
-                0x000054c4                __num_Ciob_streams
+                0x000054b8        0x4 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(__ciob.o)
+                0x000054b8                __num_Ciob_streams
  .rodata._Csys_alloc.str1.1
-                0x000054c8       0x53 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(alloc.o)
+                0x000054bc       0x53 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(alloc.o)
                                  0x18 (size before relaxing)
  .rodata._initio.str1.1
-                0x0000551b        0x4 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(initio.o)
+                0x0000550f        0x4 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(initio.o)
  .rodata.__vfprintf.str1.1
-                0x0000551b       0x38 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(printf.o)
-                0x00005554                        . = ALIGN (0x4)
- *fill*         0x0000551b        0x1 ff
+                0x0000550f       0x38 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(printf.o)
+                0x00005548                        . = ALIGN (0x4)
+ *fill*         0x0000550f        0x1 ff
 
-.glue_7         0x0000551c        0x0
- .glue_7        0x0000551c        0x0 linker stubs
+.glue_7         0x00005510        0x0
+ .glue_7        0x00005510        0x0 linker stubs
 
-.glue_7t        0x0000551c        0x0
- .glue_7t       0x0000551c        0x0 linker stubs
+.glue_7t        0x00005510        0x0
+ .glue_7t       0x00005510        0x0 linker stubs
 
-.vfp11_veneer   0x0000551c        0x0
- .vfp11_veneer  0x0000551c        0x0 linker stubs
+.vfp11_veneer   0x00005510        0x0
+ .vfp11_veneer  0x00005510        0x0 linker stubs
 
-.v4_bx          0x0000551c        0x0
- .v4_bx         0x0000551c        0x0 linker stubs
+.v4_bx          0x00005510        0x0
+ .v4_bx         0x00005510        0x0 linker stubs
 
-.iplt           0x0000551c        0x0
- .iplt          0x0000551c        0x0 ./utilities/fsl_assert.o
+.iplt           0x00005510        0x0
+ .iplt          0x00005510        0x0 ./utilities/fsl_assert.o
 
-.rel.dyn        0x0000551c        0x0
- .rel.iplt      0x0000551c        0x0 ./utilities/fsl_assert.o
+.rel.dyn        0x00005510        0x0
+ .rel.iplt      0x00005510        0x0 ./utilities/fsl_assert.o
 
 .ARM.extab
  *(SORT_BY_ALIGNMENT(.ARM.extab*) SORT_BY_ALIGNMENT(.gnu.linkonce.armextab.*))
 
-.ARM.exidx      0x0000551c        0x0
-                0x0000551c                        __exidx_start = .
+.ARM.exidx      0x00005510        0x0
+                0x00005510                        __exidx_start = .
  *(SORT_BY_ALIGNMENT(.ARM.exidx*) SORT_BY_ALIGNMENT(.gnu.linkonce.armexidx.*))
-                0x0000551c                        __exidx_end = .
-                0x0000551c                        _etext = .
+                0x00005510                        __exidx_end = .
+                0x00005510                        _etext = .
 
 .m_usb_data
  *(SORT_BY_ALIGNMENT(m_usb_global))
 
-.data_RAM2      0x04000000        0x0 load address 0x0000551c
+.data_RAM2      0x04000000        0x0 load address 0x00005510
  FILL mask 0xff
                 [!provide]                        PROVIDE (__start_data_RAM2 = .)
                 [!provide]                        PROVIDE (__start_data_SRAMX = .)
@@ -9110,7 +9110,7 @@ END GROUP
                 [!provide]                        PROVIDE (__end_data_RAM2 = .)
                 [!provide]                        PROVIDE (__end_data_SRAMX = .)
 
-.data_RAM3      0x20060000        0x0 load address 0x0000551c
+.data_RAM3      0x20060000        0x0 load address 0x00005510
  FILL mask 0xff
                 [!provide]                        PROVIDE (__start_data_RAM3 = .)
                 [!provide]                        PROVIDE (__start_data_SRAMH = .)
@@ -9124,7 +9124,7 @@ END GROUP
                 [!provide]                        PROVIDE (__end_data_RAM3 = .)
                 [!provide]                        PROVIDE (__end_data_SRAMH = .)
 
-.data_RAM4      0x400ba000        0x0 load address 0x0000551c
+.data_RAM4      0x400ba000        0x0 load address 0x00005510
  FILL mask 0xff
                 [!provide]                        PROVIDE (__start_data_RAM4 = .)
                 [!provide]                        PROVIDE (__start_data_USB_RAM = .)
@@ -9145,7 +9145,7 @@ END GROUP
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _end_uninit_RESERVED = .
 
-.data           0x20000000       0x64 load address 0x0000551c
+.data           0x20000000       0x64 load address 0x00005510
  FILL mask 0xff
                 0x20000000                        _data = .
                 [!provide]                        PROVIDE (__start_data_RAM = .)
@@ -9185,7 +9185,7 @@ END GROUP
                 [!provide]                        PROVIDE (__end_data_RAM = .)
                 [!provide]                        PROVIDE (__end_data_SRAM = .)
 
-.igot.plt       0x20000064        0x0 load address 0x00005580
+.igot.plt       0x20000064        0x0 load address 0x00005574
  .igot.plt      0x20000064        0x0 ./utilities/fsl_assert.o
 
 .bss_RAM2       0x04000000        0x0
@@ -9363,8 +9363,8 @@ END GROUP
                 0x2005f000                        . = ALIGN (0x4)
                 0x20060000                        _vStackTop = (. + _StackSize)
                 0x00000000                        _image_start = LOADADDR (.text)
-                0x00005580                        _image_end = (LOADADDR (.data) + SIZEOF (.data))
-                0x00005580                        _image_size = (_image_end - _image_start)
+                0x00005574                        _image_end = (LOADADDR (.data) + SIZEOF (.data))
+                0x00005574                        _image_size = (_image_end - _image_start)
 OUTPUT(Hackathon-Maze-Solver.axf elf32-littlearm)
 LOAD linker stubs
 
@@ -9632,50 +9632,50 @@ LOAD linker stubs
  .debug_macro   0x00006eed      0x445 ./board/pin_mux.o
  .debug_macro   0x00007332       0x16 ./board/pin_mux.o
 
-.debug_line     0x00000000    0x16a7a
+.debug_line     0x00000000    0x16a76
  .debug_line    0x00000000      0xa71 ./utilities/fsl_assert.o
  .debug_line    0x00000a71     0x1140 ./startup/startup_mcxn947_cm33_core0.o
  .debug_line    0x00001bb1      0xb7e ./source/hbridge.o
- .debug_line    0x0000272f     0x10dc ./source/main.o
- .debug_line    0x0000380b       0xa6 ./source/semihost_hardfault.o
- .debug_line    0x000038b1     0x2e46 ./drivers/fsl_clock.o
- .debug_line    0x000066f7      0xa18 ./drivers/fsl_common_arm.o
- .debug_line    0x0000710f     0x100f ./drivers/fsl_ctimer.o
- .debug_line    0x0000811e     0x215a ./drivers/fsl_edma.o
- .debug_line    0x0000a278      0xc86 ./drivers/fsl_edma_soc.o
- .debug_line    0x0000aefe      0xc49 ./drivers/fsl_gpio.o
- .debug_line    0x0000bb47      0xd41 ./drivers/fsl_lpflexcomm.o
- .debug_line    0x0000c888      0xa22 ./drivers/fsl_reset.o
- .debug_line    0x0000d2aa     0x183d ./drivers/fsl_spc.o
- .debug_line    0x0000eae7      0xac3 ./device/system_MCXN947_cm33_core0.o
- .debug_line    0x0000f5aa      0xacb ./board/board.o
- .debug_line    0x00010075      0xbc6 ./board/clock_config.o
- .debug_line    0x00010c3b      0xa06 ./board/hardware_init.o
- .debug_line    0x00011641      0xb4d ./board/peripherals.o
- .debug_line    0x0001218e      0xcf5 ./board/pin_mux.o
- .debug_line    0x00012e83       0xc4 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(_cr__main.o)
- .debug_line    0x00012f47       0x7b C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(memset.o)
- .debug_line    0x00012fc2      0x37d C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(alloc.o)
- .debug_line    0x0001333f       0x4e C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(errno.o)
- .debug_line    0x0001338d      0x149 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(initio.o)
- .debug_line    0x000134d6     0x106f C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(printf.o)
- .debug_line    0x00014545       0xec C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(setvbuf.o)
- .debug_line    0x00014631      0x109 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(strlen.o)
- .debug_line    0x0001473a       0x59 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(__init_alloc.o)
- .debug_line    0x00014793       0xfa C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_cr_sbrk.o)
- .debug_line    0x0001488d      0x2ff C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_deferredlazyseek.o)
- .debug_line    0x00014b8c      0x11c C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_fdopen.o)
- .debug_line    0x00014ca8      0x11f C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_fflush.o)
- .debug_line    0x00014dc7      0x138 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_writebuf.o)
- .debug_line    0x00014eff      0x10e C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(fclose.o)
- .debug_line    0x0001500d       0xe1 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(fflush.o)
- .debug_line    0x000150ee      0x236 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(fseek.o)
- .debug_line    0x00015324      0x10a C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(ftell.o)
- .debug_line    0x0001542e       0xec C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(remove.o)
- .debug_line    0x0001551a       0x61 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_cr_check_heap.o)
- .debug_line    0x0001557b       0xfc C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_do_fflush.o)
- .debug_line    0x00015677     0x1319 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v8-m.main+fp/hard\libcr_eabihelpers.a(float.o)
- .debug_line    0x00016990       0xea C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(__ciob.o)
+ .debug_line    0x0000272f     0x10d8 ./source/main.o
+ .debug_line    0x00003807       0xa6 ./source/semihost_hardfault.o
+ .debug_line    0x000038ad     0x2e46 ./drivers/fsl_clock.o
+ .debug_line    0x000066f3      0xa18 ./drivers/fsl_common_arm.o
+ .debug_line    0x0000710b     0x100f ./drivers/fsl_ctimer.o
+ .debug_line    0x0000811a     0x215a ./drivers/fsl_edma.o
+ .debug_line    0x0000a274      0xc86 ./drivers/fsl_edma_soc.o
+ .debug_line    0x0000aefa      0xc49 ./drivers/fsl_gpio.o
+ .debug_line    0x0000bb43      0xd41 ./drivers/fsl_lpflexcomm.o
+ .debug_line    0x0000c884      0xa22 ./drivers/fsl_reset.o
+ .debug_line    0x0000d2a6     0x183d ./drivers/fsl_spc.o
+ .debug_line    0x0000eae3      0xac3 ./device/system_MCXN947_cm33_core0.o
+ .debug_line    0x0000f5a6      0xacb ./board/board.o
+ .debug_line    0x00010071      0xbc6 ./board/clock_config.o
+ .debug_line    0x00010c37      0xa06 ./board/hardware_init.o
+ .debug_line    0x0001163d      0xb4d ./board/peripherals.o
+ .debug_line    0x0001218a      0xcf5 ./board/pin_mux.o
+ .debug_line    0x00012e7f       0xc4 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(_cr__main.o)
+ .debug_line    0x00012f43       0x7b C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(memset.o)
+ .debug_line    0x00012fbe      0x37d C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(alloc.o)
+ .debug_line    0x0001333b       0x4e C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(errno.o)
+ .debug_line    0x00013389      0x149 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(initio.o)
+ .debug_line    0x000134d2     0x106f C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(printf.o)
+ .debug_line    0x00014541       0xec C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(setvbuf.o)
+ .debug_line    0x0001462d      0x109 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(strlen.o)
+ .debug_line    0x00014736       0x59 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(__init_alloc.o)
+ .debug_line    0x0001478f       0xfa C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_cr_sbrk.o)
+ .debug_line    0x00014889      0x2ff C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_deferredlazyseek.o)
+ .debug_line    0x00014b88      0x11c C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_fdopen.o)
+ .debug_line    0x00014ca4      0x11f C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_fflush.o)
+ .debug_line    0x00014dc3      0x138 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_writebuf.o)
+ .debug_line    0x00014efb      0x10e C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(fclose.o)
+ .debug_line    0x00015009       0xe1 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(fflush.o)
+ .debug_line    0x000150ea      0x236 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(fseek.o)
+ .debug_line    0x00015320      0x10a C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(ftell.o)
+ .debug_line    0x0001542a       0xec C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(remove.o)
+ .debug_line    0x00015516       0x61 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_cr_check_heap.o)
+ .debug_line    0x00015577       0xfc C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_c.a(_do_fflush.o)
+ .debug_line    0x00015673     0x1319 C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v8-m.main+fp/hard\libcr_eabihelpers.a(float.o)
+ .debug_line    0x0001698c       0xea C:/nxp/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.win32_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libcr_semihost_nf.a(__ciob.o)
 
 .debug_str      0x00000000   0x22f643
  .debug_str     0x00000000   0x22f643 ./utilities/fsl_assert.o
