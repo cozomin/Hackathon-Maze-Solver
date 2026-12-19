@@ -107,7 +107,8 @@ source/main.o source/main.d: ../source/main.c \
  D:\Facultate\A3\Robotica\MCUXPress\Hackathon-Maze-Solver\drivers/fsl_clock.h \
  D:\Facultate\A3\Robotica\MCUXPress\Hackathon-Maze-Solver\board/pin_mux.h \
  D:\Facultate\A3\Robotica\MCUXPress\Hackathon-Maze-Solver\include/hbridge.h \
- D:\Facultate\A3\Robotica\MCUXPress\Hackathon-Maze-Solver\include/Config.h
+ D:\Facultate\A3\Robotica\MCUXPress\Hackathon-Maze-Solver\include/Config.h \
+ D:\Facultate\A3\Robotica\MCUXPress\Hackathon-Maze-Solver\board/clock_config.h
 D:\Facultate\A3\Robotica\MCUXPress\Hackathon-Maze-Solver\source\mcux_config.h:
 D:\Facultate\A3\Robotica\MCUXPress\Hackathon-Maze-Solver\device/fsl_device_registers.h:
 D:\Facultate\A3\Robotica\MCUXPress\Hackathon-Maze-Solver\device/MCXN947_cm33_core0.h:
@@ -217,3 +218,4 @@ D:\Facultate\A3\Robotica\MCUXPress\Hackathon-Maze-Solver\drivers/fsl_clock.h:
 D:\Facultate\A3\Robotica\MCUXPress\Hackathon-Maze-Solver\board/pin_mux.h:
 D:\Facultate\A3\Robotica\MCUXPress\Hackathon-Maze-Solver\include/hbridge.h:
 D:\Facultate\A3\Robotica\MCUXPress\Hackathon-Maze-Solver\include/Config.h:
+D:\Facultate\A3\Robotica\MCUXPress\Hackathon-Maze-Solver\board/clock_config.h:

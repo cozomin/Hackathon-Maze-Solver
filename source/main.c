@@ -11,6 +11,8 @@
 #include "fsl_gpio.h"
 #include <stdint.h>
 #include <stdbool.h>
+#include "clock_config.h"
+#include "fsl_ctimer.h"
 
 /* ==========================================================
    UTILITARE
@@ -19,7 +21,11 @@
 extern uint32_t SystemCoreClock;
 #endif
 
-#define DEBUG 0
+#define DEBUG 1
+
+// in ms
+#define FOLLOW_COOLDOWN 100 
+
 
 #define CHECK_BIT(var, pos) ((var) & (1 << (pos)))
 
@@ -39,6 +45,46 @@ static inline uint8_t raw_S14(void) { return GPIO_PinRead(BOARD_INITPINS_S14_GPI
 static inline uint8_t raw_S15(void) { return GPIO_PinRead(BOARD_INITPINS_S15_GPIO, BOARD_INITPINS_S15_GPIO_PIN); }
 static inline uint8_t raw_S16(void) { return GPIO_PinRead(BOARD_INITPINS_S16_GPIO, BOARD_INITPINS_S16_GPIO_PIN); }
 static inline uint8_t raw_S17(void) { return GPIO_PinRead(BOARD_INITPINS_S17_GPIO, BOARD_INITPINS_S17_GPIO_PIN); }
+
+// === TIMER ===
+void timer_init(void)
+{
+    ctimer_config_t config;
+
+    /* 1. Route 12 MHz FRO clock to CTIMER0 and release peripheral reset */
+    CLOCK_AttachClk(kFRO12M_to_CTIMER0);
+    RESET_ClearPeripheralReset(kCTIMER0_RST_SHIFT_RSTn);
+
+    /* 2. Prescale 12 MHz -> 1 MHz (1 tick = 1 microsecond) */
+    CTIMER_GetDefaultConfig(&config);
+    config.prescale = 12U - 1U;
+
+    CTIMER_Init(CTIMER0, &config);
+    CTIMER_StartTimer(CTIMER0);
+}
+
+/* Direct hardware register read: 1 CPU instruction, 0 interrupts */
+static inline uint32_t micros(void)
+{
+    return CTIMER0->TC;
+}
+
+/* Derived from the same 1 MHz hardware counter (rolls over every ~49.7 days) */
+static inline uint32_t millis(void)
+{
+    static uint32_t last_tc = 0;
+    static uint32_t ms_accum = 0;
+    static uint32_t rem_us = 0;
+
+    uint32_t now = CTIMER0->TC;
+    uint32_t elapsed_us = (now - last_tc) + rem_us;
+    last_tc = now;
+
+    ms_accum += elapsed_us / 1000U;
+    rem_us    = elapsed_us % 1000U;
+    return ms_accum;
+}
+
 
 // === SENSOR FUNCTIONS ===
 
@@ -93,6 +139,8 @@ uint8_t sensor_data, prev_sensor_data = 0;
 int speedL = 0;
 int speedR = 0;
 bool RIGHT_FIRST = 1;
+uint32_t lastStateTime = 0;
+uint32_t now = 0;
 
 int get_line_error(uint8_t sensors)
 {
@@ -221,7 +269,7 @@ Direction set_direction(uint8_t sensors)
 
 void setEngine(Direction dir)
 {
-    if (dir == LEFT || REVERSE)
+    if (dir == LEFT || dir == REVERSE)
     {
         speedL = 2 * base_speed;
         speedR = -base_speed;
@@ -238,6 +286,10 @@ void updateState()
     switch (curState)
     {
     case FORWARD:
+        //cooldown for changing state
+        if(now - lastStateTime > FOLLOW_COOLDOWN){
+            break;
+        }
         if (prevDetection == JUNCTION && curDetection != JUNCTION)
         {
             direction = set_direction(prev_sensor_data);
@@ -259,6 +311,7 @@ void updateState()
     case TURN:
         if (curDetection == LINE)
         {
+            lastStateTime = now;
             curState = FORWARD;
         }
 
@@ -306,6 +359,7 @@ int main(void)
     while (1)
     {
 
+        now = millis();
         // READINGS
         prev_sensor_data = sensor_data;
         sensor_data = read_sensors();
@@ -318,7 +372,7 @@ int main(void)
         // DEBUG PRINTS
         if (DEBUG)
         {
-            PRINTF("error: %d; ", error);
+            PRINTF("error: %d; nw: %d, dif: %d", error, now-lastStateTime);
             PRINTF("detect:%d \n", curDetection);
         }
 
