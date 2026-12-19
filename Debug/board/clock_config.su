@@ -1,4 +1,4 @@
-D:\Facultate\A3\Robotica\MCUXPress\Hackathon-Maze-Solver\drivers/fsl_clock.h:1488:20:CLOCK_EnableClock	24	static
+C:\Users\ester\Desktop\NXPHack\Hackathon-Maze-Solver\drivers/fsl_clock.h:1488:20:CLOCK_EnableClock	24	static
 ../board/clock_config.c:47:6:BOARD_InitBootClocks	8	static
 ../board/clock_config.c:83:6:BOARD_BootClockFRO12M	24	static
 ../board/clock_config.c:151:6:BOARD_BootClockFROHF48M	24	static

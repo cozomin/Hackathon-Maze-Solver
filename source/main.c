@@ -11,8 +11,6 @@
 #include "fsl_gpio.h"
 #include <stdint.h>
 #include <stdbool.h>
-#include "clock_config.h"
-#include "fsl_ctimer.h"
 
 /* ==========================================================
    UTILITARE
@@ -21,13 +19,7 @@
 extern uint32_t SystemCoreClock;
 #endif
 
-#define DEBUG 1
-
-// in ms
-#define CTIMER_TARGET_FREQ_HZ 1000000U
-#define FOLLOW_COOLDOWN 300 
-#define PRE_TURN_TIME 200
-
+#define DEBUG_PRINT 0
 
 #define CHECK_BIT(var, pos) ((var) & (1 << (pos)))
 
@@ -47,95 +39,6 @@ static inline uint8_t raw_S14(void) { return GPIO_PinRead(BOARD_INITPINS_S14_GPI
 static inline uint8_t raw_S15(void) { return GPIO_PinRead(BOARD_INITPINS_S15_GPIO, BOARD_INITPINS_S15_GPIO_PIN); }
 static inline uint8_t raw_S16(void) { return GPIO_PinRead(BOARD_INITPINS_S16_GPIO, BOARD_INITPINS_S16_GPIO_PIN); }
 static inline uint8_t raw_S17(void) { return GPIO_PinRead(BOARD_INITPINS_S17_GPIO, BOARD_INITPINS_S17_GPIO_PIN); }
-
-// === TIMER ===
-static uint32_t ctimer_tick_hz = 0U;
-
-static bool timer_init(void)
-{
-    ctimer_config_t config;
-    uint32_t ctimer_clock_hz;
-    uint32_t prescale_divider;
-
-    CTIMER_GetDefaultConfig(&config);
-
-    ctimer_clock_hz = CLOCK_GetCTimerClkFreq(1U);
-    if (ctimer_clock_hz == 0U)
-    {
-        return false;
-    }
-
-    /* The counter should run as close as possible to 1 MHz. */
-    prescale_divider =
-        (ctimer_clock_hz + (CTIMER_TARGET_FREQ_HZ / 2U)) /
-        CTIMER_TARGET_FREQ_HZ;
-    if (prescale_divider == 0U)
-    {
-        prescale_divider = 1U;
-    }
-
-    config.prescale = prescale_divider - 1U;
-    ctimer_tick_hz = ctimer_clock_hz / prescale_divider;
-
-    CTIMER_Init(CTIMER1, &config);
-    CTIMER_Reset(CTIMER1);
-    CTIMER_StartTimer(CTIMER1);
-
-    return true;
-}
-
-/* Microsecond counter extended in software across CTIMER1 rollovers. */
-static inline uint32_t micros(void)
-{
-    static uint32_t last_tc = 0U;
-    static uint32_t us_accum = 0U;
-    static uint32_t rem_ticks = 0U;
-    uint32_t current_tc;
-    uint32_t elapsed_ticks;
-    uint64_t scaled_ticks;
-
-    if (ctimer_tick_hz == 0U)
-    {
-        return 0U;
-    }
-
-    current_tc = CTIMER1->TC;
-    elapsed_ticks = current_tc - last_tc;
-    last_tc = current_tc;
-
-    scaled_ticks = (uint64_t)elapsed_ticks * 1000000ULL + rem_ticks;
-    us_accum += (uint32_t)(scaled_ticks / ctimer_tick_hz);
-    rem_ticks = (uint32_t)(scaled_ticks % ctimer_tick_hz);
-
-    return us_accum;
-}
-
-/* Millisecond counter; unsigned subtraction handles one hardware rollover. */
-static inline uint32_t millis(void)
-{
-    static uint32_t last_tc = 0U;
-    static uint32_t ms_accum = 0U;
-    static uint32_t rem_ticks = 0U;
-    uint32_t current_tc;
-    uint32_t elapsed_ticks;
-    uint64_t scaled_ticks;
-
-    if (ctimer_tick_hz == 0U)
-    {
-        return 0U;
-    }
-
-    current_tc = CTIMER1->TC;
-    elapsed_ticks = current_tc - last_tc;
-    last_tc = current_tc;
-
-    scaled_ticks = (uint64_t)elapsed_ticks * 1000ULL + rem_ticks;
-    ms_accum += (uint32_t)(scaled_ticks / ctimer_tick_hz);
-    rem_ticks = (uint32_t)(scaled_ticks % ctimer_tick_hz);
-
-    return ms_accum;
-}
-
 
 // === SENSOR FUNCTIONS ===
 
@@ -184,18 +87,35 @@ float Kp = 1;   // Steering power
 float Kd = 1.6; // Anti-wobble
 int error, last_error = 0;
 
+// Limita pentru steering (inainte era limitat doar de clamp-ul la +/-100 din HbridgeSpeed)
+#define STEERING_MAX         130   // 130 = identic cu originalul (motoarele se taie oricum la +/-100)
+
+// === MAZE TUNING (cicluri de ~5 ms) ===
+#define EMPTY_CONFIRM          8   // ~40 ms fara linie => capat de drum (inainte: 1 ciclu)
+#define JUNCTION_CONFIRM       3   // ~15 ms cu >=4 senzori => intersectie reala
+#define JUNCTION_EXIT_CONFIRM  2   // ~10 ms fara junction => am iesit din intersectie
+#define POST_TURN_IGNORE      20   // ~100 ms dupa viraj ignoram intersectiile (linia e taiata in unghi)
+#define ADVANCE_CYCLES        30   // ~350 ms inaintare (urmarind linia) ca rotile sa ajunga in dreptul
+                                   // intersectiei (senzorul e ~15 cm in fata). DE CALIBRAT pe pista:
+                                   // daca pivoteaza prea devreme -> mareste, daca trece de intersectie -> micsoreaza
+#define PRE_TURN_BRAKE_CYCLES  8   // ~40 ms franare inainte de pivotare, ca sa nu alunece din inertie
+#define BRAKE_CYCLES           5   // ~25 ms franare dupa viraj, ca sa nu depaseasca linia
+#define TURN_SPEED_FAST       30   // viteza de rotire pana cand un senzor atinge linia (= vechiul base_speed)
+#define TURN_SPEED_SLOW       18   // viteza de rotire dupa ce a atins linia, pana ajunge pe senzorii din mijloc
+                                   // (daca motoarele nu mai pornesc la valoarea asta, mareste putin)
+#define TURN_TIMEOUT         400   // ~2 s de rotire fara linie => STOP
+
 // === VARIABLES ===
 
 uint8_t sensor_data, prev_sensor_data = 0;
 int speedL = 0;
 int speedR = 0;
 bool RIGHT_FIRST = 1;
-uint32_t lastStateTime = 0;
-uint32_t now = 0;
+bool brake_now = false;
 
 int get_line_error(uint8_t sensors)
 {
-    int weights[] = {-50, -20, -5, 5, 20, 50};
+    int weights[] = {-80, -40, -5, 5, 40, 80};
     long sum_weights = 0;
     int active_count = 0;
 
@@ -210,12 +130,10 @@ int get_line_error(uint8_t sensors)
         {
             sum_weights += weights[i];
             active_count++;
-            //    		PRINTF("added %d\n", weights[i]);
         }
         i++;
         mask >>= 1;
     }
-    // PRINTF("absErr: %d, act_cnt: %d; ", sum_weights, active_count);
 
     if (active_count == 0)
         return last_error;
@@ -231,25 +149,16 @@ void pidDrive()
     int D = error - last_error;
     last_error = error;
 
-    // 2. Calculate Symmetrical Steering
     // OBS! Steering is negative for left, pozitive for right
     int steering = (int)((Kp * P) + (Kd * D));
+    if (steering > STEERING_MAX)
+        steering = STEERING_MAX;
+    if (steering < -STEERING_MAX)
+        steering = -STEERING_MAX;
     int boost = 0;
 
-    // Boosting / braking
-    //        if((error < 20 && error >= 0) || (error > 20 && error <= 0)) {
-    //        	boost = 10;
-    //        }
-    //        else if((error > 40) || (error < -40)) {
-    //        	boost = -25;
-    //        	HbridgeBrake(&g_hbridge);
-    //        }
-
-    // 3. Apply the Additive Offset + Steering
     // Left motor is negative to go forward
     speedL = -(base_speed - steering + boost);
-
-    // Right motor gets the target speed + the offset addition
     speedR = -(base_speed + steering + boost);
 }
 
@@ -258,11 +167,13 @@ void pidDrive()
 typedef enum
 {
     FORWARD,
-    PRE_TURN,
-    MID_TURN,
-    TURN,
-    BRAKE,
-    STOP
+    ADVANCE,        // 1: inainteaza (urmarind linia) pana rotile ajung in dreptul intersectiei
+    PRE_TURN_BRAKE, // 2: franeaza inainte de pivotare
+    PRE_TURN,       // 3: pivoteaza rapid pana iese de pe linia curenta
+    TURN,           // 4: pivoteaza rapid pana un senzor atinge linia noua
+    TURN_SLOW,      // 5: pivoteaza lent pana linia e pe senzorii din mijloc
+    BRAKE,          // 6: franare scurta dupa viraj
+    STOP            // 7: oprit (timeout)
 } States;
 
 typedef enum
@@ -283,14 +194,21 @@ States curState = FORWARD;
 Detection prevDetection = LINE, curDetection;
 Direction direction;
 
+// contoare pentru debounce
+int emptyCnt = 0;
+int junctionCnt = 0;
+int junctionExitCnt = 0;
+bool junctionSeen = false;
+uint8_t junction_sensors = 0;
+int stateCnt = 0;       // cicluri petrecute in starea curenta
+int postTurnCnt = 0;
+
 Detection detect_track(uint8_t sensors)
 {
     int active_count = 0;
 
-    // check number of active sensor readings
     uint8_t mask = 1 << ((sizeof(uint8_t) << 3) - 1);
     mask >>= 2; // first two bits are irrelevant, skip them
-    int i = 0;
     while (mask)
     {
         if (sensors & mask)
@@ -320,59 +238,124 @@ Direction set_direction(uint8_t sensors)
     return LEFT;
 }
 
-void setEngine(Direction dir)
+void setEngine(Direction dir, int speed)
 {
     if (dir == LEFT || dir == REVERSE)
     {
-        speedL = 2 * base_speed;
-        speedR = -base_speed;
+        speedL = 2 * speed;
+        speedR = -speed;
     }
     else
     {
-        speedL = -base_speed;
-        speedR = 2 * base_speed;
+        speedL = -speed;
+        speedR = 2 * speed;
     }
+}
+
+static inline bool center_on_line(uint8_t sensors)
+{
+    return CHECK_BIT(sensors, 2) || CHECK_BIT(sensors, 3);
+}
+
+static void enterState(States s)
+{
+    curState = s;
+    stateCnt = 0;
+}
+
+static void resetMazeCounters(void)
+{
+    emptyCnt = 0;
+    junctionCnt = 0;
+    junctionExitCnt = 0;
+    junctionSeen = false;
 }
 
 void updateState()
 {
+    stateCnt++;
+
     switch (curState)
     {
     case FORWARD:
-        //cooldown for changing state
-        if( now - lastStateTime < FOLLOW_COOLDOWN){
-            break;
-        }
-        if (prevDetection == JUNCTION && curDetection != JUNCTION)
+        if (postTurnCnt > 0)
+            postTurnCnt--;
+
+        // --- intersectie cu debounce ---
+        if (curDetection == JUNCTION)
         {
-            direction = set_direction(prev_sensor_data);
-            curState = PRE_TURN;
-            lastStateTime = now;
+            junctionExitCnt = 0;
+            if (postTurnCnt == 0 && ++junctionCnt >= JUNCTION_CONFIRM)
+                junctionSeen = true;
+            if (junctionSeen)
+                junction_sensors = sensor_data; // ultimul esantion din intersectie
         }
-        else if (curDetection == EMPTY)
+        else
+        {
+            junctionCnt = 0;
+            if (junctionSeen && ++junctionExitCnt >= JUNCTION_EXIT_CONFIRM)
+            {
+                direction = set_direction(junction_sensors);
+                resetMazeCounters();
+                enterState(ADVANCE);
+                break;
+            }
+        }
+
+        // --- capat de drum cu debounce ---
+        emptyCnt = (curDetection == EMPTY) ? emptyCnt + 1 : 0;
+        if (emptyCnt >= EMPTY_CONFIRM && !junctionSeen)
         {
             direction = REVERSE;
-            curState = TURN;
+            resetMazeCounters();
+            enterState(PRE_TURN_BRAKE);
         }
         break;
+
+    case ADVANCE:
+        if (stateCnt >= ADVANCE_CYCLES)
+            enterState(PRE_TURN_BRAKE);
+        break;
+
+    case PRE_TURN_BRAKE:
+        if (stateCnt >= PRE_TURN_BRAKE_CYCLES)
+            enterState(PRE_TURN);
+        break;
+
     case PRE_TURN:
-        if( now - lastStateTime >= PRE_TURN_TIME){
-            curState = MID_TURN;
-        }
+        // asteapta pana iese de pe linia curenta (la T / capat de drum e deja EMPTY => trece direct)
+        if (curDetection == EMPTY)
+            enterState(TURN);
+        // else if (stateCnt >= TURN_TIMEOUT)
+        //     enterState(STOP);
         break;
-    case MID_TURN:
-        // wait until robot leaves the line
-        if ((prevDetection == JUNCTION || prevDetection == LINE) && curDetection == EMPTY)
-        {
-            curState = TURN;
-        }
-        break;
+
     case TURN:
-        if ( (sensor_data & 0b00001100) ==  0b00001100)
+        // rotire rapida pana cand orice senzor atinge linia noua
+        if (curDetection != EMPTY)
+            enterState(TURN_SLOW);
+        // else if (stateCnt >= TURN_TIMEOUT)
+        //     enterState(STOP);
+        break;
+
+    case TURN_SLOW:
+        // rotire lenta; iese doar cand linia e pe senzorii din mijloc, nu pe margine
+        if (curDetection == LINE && center_on_line(sensor_data))
+            enterState(BRAKE);
+        // else if (stateCnt >= TURN_TIMEOUT)
+        //     enterState(STOP);
+        break;
+
+    case BRAKE:
+        if (stateCnt >= BRAKE_CYCLES)
         {
-            lastStateTime = now;
-            curState = FORWARD;
+            // fara salt pe termenul D la reintrarea in PID
+            last_error = get_line_error(sensor_data);
+            postTurnCnt = POST_TURN_IGNORE;
+            resetMazeCounters();
+            enterState(FORWARD);
         }
+        break;
 
     default:
         break;
@@ -381,19 +364,48 @@ void updateState()
 
 void stateAction()
 {
+    brake_now = false;
+
     switch (curState)
     {
     case FORWARD:
-    case PRE_TURN:
         pidDrive();
         break;
 
-    case MID_TURN:
-    case TURN:
-        setEngine(direction);
+    case ADVANCE:
+        if (curDetection != EMPTY)
+        {
+            // exista linie in fata senzorului: o urmarim, ca rotile sa ajunga centrate pe intersectie
+            pidDrive();
+        }
+        else
+        {
+            // fara linie (ex. T): drept inainte, fara corectie
+            speedL = -base_speed;
+            speedR = -base_speed;
+        }
         break;
 
+    case PRE_TURN:
+    case TURN:
+        setEngine(direction, TURN_SPEED_FAST);
+        break;
+
+    case TURN_SLOW:
+        setEngine(direction, TURN_SPEED_SLOW);
+        break;
+
+    case PRE_TURN_BRAKE:
+    case BRAKE:
+        brake_now = true;
+        speedL = 0;
+        speedR = 0;
+        break;
+
+    case STOP:
     default:
+        speedL = 0;
+        speedR = 0;
         break;
     }
 }
@@ -412,14 +424,11 @@ int main(void)
                 GPIO0, 24U,
                 GPIO0, 27U);
 
-    timer_init();
-
     delay_ms_blocking(100);
 
     while (1)
     {
 
-        now = millis();
         // READINGS
         prev_sensor_data = sensor_data;
         sensor_data = read_sensors();
@@ -430,16 +439,19 @@ int main(void)
         stateAction();
 
         // DEBUG PRINTS
-        if (DEBUG)
+        if (DEBUG_PRINT)
         {
-            PRINTF("error: %d; nw: %d, dif: %d ", error, now-lastStateTime);
-            PRINTF("detect:%d \n", curDetection);
+            PRINTF("error: %d; ", error);
+            PRINTF("state:%d detect:%d \n", curState, curDetection);
         }
 
         // drive Motors
-        HbridgeSpeed(&g_hbridge, speedL, speedR);
+        if (brake_now)
+            HbridgeBrake(&g_hbridge);
+        else
+            HbridgeSpeed(&g_hbridge, speedL, speedR);
 
-        // ~200Hz loop
-        delay_ms_blocking(5);
+        //
+        delay_ms_blocking(4);
     }
 }

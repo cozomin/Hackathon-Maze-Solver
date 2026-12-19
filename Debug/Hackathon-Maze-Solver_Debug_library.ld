@@ -6,7 +6,7 @@
  * Generated linker script file for MCXN947
  * Created from library.ldt by FMCreateLinkLibraries
  * Using Freemarker v2.3.30
- * MCUXpresso IDE v25.6 [Build 136] [2025-06-27] on Dec 19, 2026, 10:09:00 PM
+ * MCUXpresso IDE v25.6 [Build 136] [2025-06-27] on Dec 20, 2026, 12:46:30 AM
  */
 
 GROUP (

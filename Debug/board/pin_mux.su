@@ -1,5 +1,5 @@
-D:\Facultate\A3\Robotica\MCUXPress\Hackathon-Maze-Solver\drivers/fsl_clock.h:1488:20:CLOCK_EnableClock	24	static
-D:\Facultate\A3\Robotica\MCUXPress\Hackathon-Maze-Solver\drivers/fsl_port.h:360:20:PORT_SetPinConfig	32	static
-D:\Facultate\A3\Robotica\MCUXPress\Hackathon-Maze-Solver\drivers/fsl_port.h:463:20:PORT_SetPinMux	24	static
+C:\Users\ester\Desktop\NXPHack\Hackathon-Maze-Solver\drivers/fsl_clock.h:1488:20:CLOCK_EnableClock	24	static
+C:\Users\ester\Desktop\NXPHack\Hackathon-Maze-Solver\drivers/fsl_port.h:360:20:PORT_SetPinConfig	32	static
+C:\Users\ester\Desktop\NXPHack\Hackathon-Maze-Solver\drivers/fsl_port.h:463:20:PORT_SetPinMux	24	static
 ../board/pin_mux.c:60:6:BOARD_InitBootPins	8	static
 ../board/pin_mux.c:116:6:BOARD_InitPins	88	static
