@@ -24,7 +24,9 @@ extern uint32_t SystemCoreClock;
 #define DEBUG 1
 
 // in ms
-#define FOLLOW_COOLDOWN 100 
+#define CTIMER_TARGET_FREQ_HZ 1000000U
+#define FOLLOW_COOLDOWN 300 
+#define PRE_TURN_TIME 200
 
 
 #define CHECK_BIT(var, pos) ((var) & (1 << (pos)))
@@ -47,42 +49,91 @@ static inline uint8_t raw_S16(void) { return GPIO_PinRead(BOARD_INITPINS_S16_GPI
 static inline uint8_t raw_S17(void) { return GPIO_PinRead(BOARD_INITPINS_S17_GPIO, BOARD_INITPINS_S17_GPIO_PIN); }
 
 // === TIMER ===
-void timer_init(void)
+static uint32_t ctimer_tick_hz = 0U;
+
+static bool timer_init(void)
 {
     ctimer_config_t config;
+    uint32_t ctimer_clock_hz;
+    uint32_t prescale_divider;
 
     CTIMER_GetDefaultConfig(&config);
 
-    uint32_t timer1kHZ = CLOCK_GetCTimerClkFreq(1U);
-    config.prescale = (timer1kHZ / 1000) - 1U;
+    ctimer_clock_hz = CLOCK_GetCTimerClkFreq(1U);
+    if (ctimer_clock_hz == 0U)
+    {
+        return false;
+    }
+
+    /* The counter should run as close as possible to 1 MHz. */
+    prescale_divider =
+        (ctimer_clock_hz + (CTIMER_TARGET_FREQ_HZ / 2U)) /
+        CTIMER_TARGET_FREQ_HZ;
+    if (prescale_divider == 0U)
+    {
+        prescale_divider = 1U;
+    }
+
+    config.prescale = prescale_divider - 1U;
+    ctimer_tick_hz = ctimer_clock_hz / prescale_divider;
 
     CTIMER_Init(CTIMER1, &config);
+    CTIMER_Reset(CTIMER1);
     CTIMER_StartTimer(CTIMER1);
-    
+
+    return true;
 }
 
-/* Direct hardware register read: 1 CPU instruction, 0 interrupts */
+/* Microsecond counter extended in software across CTIMER1 rollovers. */
 static inline uint32_t micros(void)
 {
-    return CTIMER1->TC;
+    static uint32_t last_tc = 0U;
+    static uint32_t us_accum = 0U;
+    static uint32_t rem_ticks = 0U;
+    uint32_t current_tc;
+    uint32_t elapsed_ticks;
+    uint64_t scaled_ticks;
+
+    if (ctimer_tick_hz == 0U)
+    {
+        return 0U;
+    }
+
+    current_tc = CTIMER1->TC;
+    elapsed_ticks = current_tc - last_tc;
+    last_tc = current_tc;
+
+    scaled_ticks = (uint64_t)elapsed_ticks * 1000000ULL + rem_ticks;
+    us_accum += (uint32_t)(scaled_ticks / ctimer_tick_hz);
+    rem_ticks = (uint32_t)(scaled_ticks % ctimer_tick_hz);
+
+    return us_accum;
 }
 
-/* Derived from the same 1 MHz hardware counter (rolls over every ~49.7 days) */
+/* Millisecond counter; unsigned subtraction handles one hardware rollover. */
 static inline uint32_t millis(void)
 {
-    static uint32_t last_tc = 0;
-    static uint32_t ms_accum = 0;
-    static uint32_t rem_us = 0;
+    static uint32_t last_tc = 0U;
+    static uint32_t ms_accum = 0U;
+    static uint32_t rem_ticks = 0U;
+    uint32_t current_tc;
+    uint32_t elapsed_ticks;
+    uint64_t scaled_ticks;
 
-    uint32_t now = CTIMER1->TC;
-    uint32_t elapsed_us = (now - last_tc) + rem_us;
-    last_tc = now;
+    if (ctimer_tick_hz == 0U)
+    {
+        return 0U;
+    }
 
-    ms_accum += elapsed_us / 1000U;
-    rem_us    = elapsed_us % 1000U;
+    current_tc = CTIMER1->TC;
+    elapsed_ticks = current_tc - last_tc;
+    last_tc = current_tc;
+
+    scaled_ticks = (uint64_t)elapsed_ticks * 1000ULL + rem_ticks;
+    ms_accum += (uint32_t)(scaled_ticks / ctimer_tick_hz);
+    rem_ticks = (uint32_t)(scaled_ticks % ctimer_tick_hz);
+
     return ms_accum;
-
-    // return CTIMER_GetTimerCountValue(CTIMER1);
 }
 
 
@@ -144,7 +195,7 @@ uint32_t now = 0;
 
 int get_line_error(uint8_t sensors)
 {
-    int weights[] = {-80, -40, -5, 5, 40, 80};
+    int weights[] = {-50, -20, -5, 5, 20, 50};
     long sum_weights = 0;
     int active_count = 0;
 
@@ -208,7 +259,9 @@ typedef enum
 {
     FORWARD,
     PRE_TURN,
+    MID_TURN,
     TURN,
+    BRAKE,
     STOP
 } States;
 
@@ -287,13 +340,14 @@ void updateState()
     {
     case FORWARD:
         //cooldown for changing state
-        if(now - lastStateTime < FOLLOW_COOLDOWN){
+        if( now - lastStateTime < FOLLOW_COOLDOWN){
             break;
         }
         if (prevDetection == JUNCTION && curDetection != JUNCTION)
         {
             direction = set_direction(prev_sensor_data);
             curState = PRE_TURN;
+            lastStateTime = now;
         }
         else if (curDetection == EMPTY)
         {
@@ -302,6 +356,11 @@ void updateState()
         }
         break;
     case PRE_TURN:
+        if( now - lastStateTime >= PRE_TURN_TIME){
+            curState = MID_TURN;
+        }
+        break;
+    case MID_TURN:
         // wait until robot leaves the line
         if ((prevDetection == JUNCTION || prevDetection == LINE) && curDetection == EMPTY)
         {
@@ -309,7 +368,7 @@ void updateState()
         }
         break;
     case TURN:
-        if (curDetection == LINE)
+        if ( (sensor_data & 0b00001100) ==  0b00001100)
         {
             lastStateTime = now;
             curState = FORWARD;
@@ -325,12 +384,11 @@ void stateAction()
     switch (curState)
     {
     case FORWARD:
+    case PRE_TURN:
         pidDrive();
         break;
 
-    case PRE_TURN:
-        setEngine(direction);
-        break;
+    case MID_TURN:
     case TURN:
         setEngine(direction);
         break;
