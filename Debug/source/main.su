@@ -1,4 +1,5 @@
 D:\Facultate\A3\Robotica\MCUXPress\Hackathon-Maze-Solver\drivers/fsl_gpio.h:427:24:GPIO_PinRead	16	static
+D:\Facultate\A3\Robotica\MCUXPress\Hackathon-Maze-Solver\drivers/fsl_ctimer.h:358:24:CTIMER_GetTimerCountValue	16	static
 D:\Facultate\A3\Robotica\MCUXPress\Hackathon-Maze-Solver\drivers/fsl_ctimer.h:517:20:CTIMER_StartTimer	16	static
 ../source/main.c:32:20:delay_ms_blocking	16	static
 ../source/main.c:40:23:raw_S10	8	static
@@ -9,8 +10,8 @@ D:\Facultate\A3\Robotica\MCUXPress\Hackathon-Maze-Solver\drivers/fsl_ctimer.h:51
 ../source/main.c:45:23:raw_S15	8	static
 ../source/main.c:46:23:raw_S16	8	static
 ../source/main.c:47:23:raw_S17	8	static
-../source/main.c:50:6:timer_init	16	static
-../source/main.c:73:24:millis	16	static
+../source/main.c:50:6:timer_init	24	static
+../source/main.c:71:24:millis	8	static
 ../source/main.c:91:9:read_sensors	16	static
 ../source/main.c:115:6:binprintf	24	static
 ../source/main.c:145:5:get_line_error	64	static

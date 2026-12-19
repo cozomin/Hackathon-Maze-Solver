@@ -51,22 +51,20 @@ void timer_init(void)
 {
     ctimer_config_t config;
 
-    /* 1. Route 12 MHz FRO clock to CTIMER0 and release peripheral reset */
-    CLOCK_AttachClk(kFRO12M_to_CTIMER0);
-    RESET_ClearPeripheralReset(kCTIMER0_RST_SHIFT_RSTn);
-
-    /* 2. Prescale 12 MHz -> 1 MHz (1 tick = 1 microsecond) */
     CTIMER_GetDefaultConfig(&config);
-    config.prescale = 12U - 1U;
 
-    CTIMER_Init(CTIMER0, &config);
-    CTIMER_StartTimer(CTIMER0);
+    uint32_t timer1kHZ = CLOCK_GetCTimerClkFreq(1U);
+    config.prescale = (timer1kHZ / 1000) - 1U;
+
+    CTIMER_Init(CTIMER1, &config);
+    CTIMER_StartTimer(CTIMER1);
+    
 }
 
 /* Direct hardware register read: 1 CPU instruction, 0 interrupts */
 static inline uint32_t micros(void)
 {
-    return CTIMER0->TC;
+    return CTIMER1->TC;
 }
 
 /* Derived from the same 1 MHz hardware counter (rolls over every ~49.7 days) */
@@ -76,13 +74,15 @@ static inline uint32_t millis(void)
     static uint32_t ms_accum = 0;
     static uint32_t rem_us = 0;
 
-    uint32_t now = CTIMER0->TC;
+    uint32_t now = CTIMER1->TC;
     uint32_t elapsed_us = (now - last_tc) + rem_us;
     last_tc = now;
 
     ms_accum += elapsed_us / 1000U;
     rem_us    = elapsed_us % 1000U;
     return ms_accum;
+
+    // return CTIMER_GetTimerCountValue(CTIMER1);
 }
 
 
@@ -287,7 +287,7 @@ void updateState()
     {
     case FORWARD:
         //cooldown for changing state
-        if(now - lastStateTime > FOLLOW_COOLDOWN){
+        if(now - lastStateTime < FOLLOW_COOLDOWN){
             break;
         }
         if (prevDetection == JUNCTION && curDetection != JUNCTION)
@@ -354,6 +354,8 @@ int main(void)
                 GPIO0, 24U,
                 GPIO0, 27U);
 
+    timer_init();
+
     delay_ms_blocking(100);
 
     while (1)
@@ -372,7 +374,7 @@ int main(void)
         // DEBUG PRINTS
         if (DEBUG)
         {
-            PRINTF("error: %d; nw: %d, dif: %d", error, now-lastStateTime);
+            PRINTF("error: %d; nw: %d, dif: %d ", error, now-lastStateTime);
             PRINTF("detect:%d \n", curDetection);
         }
 
