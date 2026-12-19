@@ -1,0 +1,13 @@
+C:\Users\cosmi\Documents\MCUXpressoIDE_25.6.136\workspace\nxpcup-linefollower\drivers/fsl_gpio.h:427:24:GPIO_PinRead	16	static
+../source/main.c:32:20:delay_ms_blocking	16	static
+../source/main.c:42:23:raw_S10	8	static
+../source/main.c:43:23:raw_S11	8	static
+../source/main.c:44:23:raw_S12	8	static
+../source/main.c:45:23:raw_S13	8	static
+../source/main.c:46:23:raw_S14	8	static
+../source/main.c:47:23:raw_S15	8	static
+../source/main.c:48:23:raw_S16	8	static
+../source/main.c:49:23:raw_S17	8	static
+../source/main.c:53:9:read_sensors	16	static
+../source/main.c:67:6:binprintf	24	static
+../source/main.c:80:5:main	40	static
