@@ -95,15 +95,17 @@ int error, last_error = 0;
 #define JUNCTION_CONFIRM       3   // ~15 ms cu >=4 senzori => intersectie reala
 #define JUNCTION_EXIT_CONFIRM  2   // ~10 ms fara junction => am iesit din intersectie
 #define POST_TURN_IGNORE      20   // ~100 ms dupa viraj ignoram intersectiile (linia e taiata in unghi)
-#define ADVANCE_CYCLES        30   // ~350 ms inaintare (urmarind linia) ca rotile sa ajunga in dreptul
+#define ADVANCE_CYCLES        27   // ~350 ms inaintare (urmarind linia) ca rotile sa ajunga in dreptul
                                    // intersectiei (senzorul e ~15 cm in fata). DE CALIBRAT pe pista:
                                    // daca pivoteaza prea devreme -> mareste, daca trece de intersectie -> micsoreaza
-#define PRE_TURN_BRAKE_CYCLES  8   // ~40 ms franare inainte de pivotare, ca sa nu alunece din inertie
-#define BRAKE_CYCLES           5   // ~25 ms franare dupa viraj, ca sa nu depaseasca linia
-#define TURN_SPEED_FAST       30   // viteza de rotire pana cand un senzor atinge linia (= vechiul base_speed)
-#define TURN_SPEED_SLOW       18   // viteza de rotire dupa ce a atins linia, pana ajunge pe senzorii din mijloc
+#define PRE_TURN_BRAKE_CYCLES  20   // ~40 ms franare inainte de pivotare, ca sa nu alunece din inertie
+#define BRAKE_CYCLES           10  // ~25 ms franare dupa viraj, ca sa nu depaseasca linia
+#define TURN_SPEED_FAST       25   // viteza de rotire pana cand un senzor atinge linia (= vechiul base_speed)
+#define TURN_SPEED_SLOW       20   // viteza de rotire dupa ce a atins linia, pana ajunge pe senzorii din mijloc
                                    // (daca motoarele nu mai pornesc la valoarea asta, mareste putin)
 #define TURN_TIMEOUT         400   // ~2 s de rotire fara linie => STOP
+
+#define TURN_OFFSET 3
 
 // === VARIABLES ===
 
@@ -157,9 +159,10 @@ void pidDrive()
         steering = -STEERING_MAX;
     int boost = 0;
 
-    // Left motor is negative to go forward
-    speedL = -(base_speed - steering + boost);
-    speedR = -(base_speed + steering + boost);
+    // Ambele motoare: negativ = inainte.
+    // Steering negativ (linia in stanga) => roata dreapta mai rapida, stanga mai lenta => vireaza stanga
+    speedR = -(base_speed - steering + boost);
+    speedL = -(base_speed + steering + boost);
 }
 
 // === MAZE LOGIC ===
@@ -243,11 +246,11 @@ void setEngine(Direction dir, int speed)
     if (dir == LEFT || dir == REVERSE)
     {
         speedL = 2 * speed;
-        speedR = -speed;
+        speedR = -speed - TURN_OFFSET;
     }
     else
     {
-        speedL = -speed;
+        speedL = -speed - TURN_OFFSET;
         speedR = 2 * speed;
     }
 }
@@ -441,15 +444,20 @@ int main(void)
         // DEBUG PRINTS
         if (DEBUG_PRINT)
         {
+        	binprintf(sensor_data);
             PRINTF("error: %d; ", error);
             PRINTF("state:%d detect:%d \n", curState, curDetection);
         }
 
         // drive Motors
+        // OBS! motor 1 = roata DREAPTA, motor 2 = roata STANGA => speedR se da primul
         if (brake_now)
             HbridgeBrake(&g_hbridge);
         else
-            HbridgeSpeed(&g_hbridge, speedL, speedR);
+            HbridgeSpeed(&g_hbridge, speedR, speedL);
+
+        // test motoare:
+        // HbridgeSpeed(&g_hbridge, 60, 0);
 
         //
         delay_ms_blocking(4);
