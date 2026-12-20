@@ -6,7 +6,7 @@
  * Generated linker script file for MCXN947
  * Created from linkscript.ldt by FMCreateLinkLibraries
  * Using Freemarker v2.3.30
- * MCUXpresso IDE v25.6 [Build 136] [2025-06-27] on Dec 20, 2026, 3:29:01 AM
+ * MCUXpresso IDE v25.6 [Build 136] [2025-06-27] on Dec 20, 2026, 3:59:11 AM
  */
 
 INCLUDE "Hackathon-Maze-Solver_Debug_library.ld"

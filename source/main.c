@@ -9,6 +9,7 @@
 #include "fsl_common.h"
 #include "Config.h"
 #include "fsl_gpio.h"
+#include "fsl_port.h"
 #include <stdint.h>
 #include <stdbool.h>
 
@@ -112,6 +113,12 @@ int error, last_error = 0;
                                    // Trebuie sa fie MAI MARE decat timpul de trecere peste o intersectie in cruce
                                    // si MAI MIC decat timpul de trecere peste banda de final. De calibrat pe pista.
 #define FINISH_GAP_TOLERANCE  (3 * SAMPLING_BOOST)   // cate cicluri "nu tot negru" toleram pe banda (palpairi de senzor)
+// === OPTIMIZARE TRASEU ===
+#define PATH_MAX_LEN          100  // numar maxim de decizii inregistrate
+#define RIGHT_EXIT_MASK       0x01 // S10 (cel mai din dreapta)  - folosit si de set_direction
+#define LEFT_EXIT_MASK        0x20 // S15 (cel mai din stanga)   - folosit si de set_direction
+#define SW3_DEBOUNCE          (10 * SAMPLING_BOOST)  // ~20 ms apasat ca sa conteze
+
 // #define TURN_TIMEOUT         400   // ~2 s de rotire fara linie => STOP
 
 #define TURN_OFFSET 3
@@ -247,8 +254,8 @@ Detection detect_track(uint8_t sensors)
 //   T (stanga+dreapta, fara inainte) -> RIGHT
 Direction set_direction(uint8_t mask, bool straight)
 {
-    bool right = mask & 0x01; // S10 sau S11 (cei mai din dreapta)
-    bool left  = mask & 0x20; // S14 sau S15 (cei mai din stanga)
+    bool right = mask & RIGHT_EXIT_MASK; // S10 (cel mai din dreapta)
+    bool left  = mask & LEFT_EXIT_MASK;  // S15 (cel mai din stanga)
 
     if (RIGHT_FIRST)
     {
@@ -299,6 +306,187 @@ static void resetMazeCounters(void)
     junction_mask = 0;
 }
 
+// ==========================================================
+//   OPTIMIZARE TRASEU
+//   Tura 1 (EXPLORE): regula mainii drepte; la fiecare intersectie reala (>=2 iesiri)
+//     si la fiecare capat de drum se salveaza decizia: 'R', 'S', 'L', 'B'.
+//     Dupa fiecare adaugare, secventele X-B-Y se simplifica (unghiuri: S=0 R=90 B=180 L=270).
+//   Tura 2+ (REPLAY): la intersectiile reale se executa urmatoarea litera din traseu.
+//     Verificare de siguranta: daca litera cere o iesire care nu exista (sau traseul s-a terminat,
+//     sau apare un capat de drum), robotul trece in FALLBACK = regula mainii drepte pana la final.
+// ==========================================================
+typedef enum
+{
+    MODE_EXPLORE,
+    MODE_REPLAY,
+    MODE_FALLBACK
+} RunMode;
+
+RunMode runMode = MODE_EXPLORE;
+char path[PATH_MAX_LEN];
+int pathLen = 0;
+int replayIdx = 0;
+int sw3Cnt = 0;
+bool sw3Armed = false;
+
+static int letter_to_angle(char c)
+{
+    switch (c)
+    {
+    case 'R': return 90;
+    case 'B': return 180;
+    case 'L': return 270;
+    default:  return 0; // 'S'
+    }
+}
+
+static char angle_to_letter(int a)
+{
+    switch (a % 360)
+    {
+    case 90:  return 'R';
+    case 180: return 'B';
+    case 270: return 'L';
+    default:  return 'S';
+    }
+}
+
+static char direction_to_letter(Direction d)
+{
+    switch (d)
+    {
+    case RIGHT:   return 'R';
+    case LEFT:    return 'L';
+    case REVERSE: return 'B';
+    default:      return 'S';
+    }
+}
+
+static Direction letter_to_direction(char c)
+{
+    switch (c)
+    {
+    case 'R': return RIGHT;
+    case 'L': return LEFT;
+    case 'B': return REVERSE;
+    default:  return STRAIGHT;
+    }
+}
+
+// adauga o decizie si simplifica X-B-Y cat timp se poate
+static void path_push(char c)
+{
+    if (pathLen >= PATH_MAX_LEN)
+        return;
+    path[pathLen++] = c;
+
+    while (pathLen >= 3 && path[pathLen - 2] == 'B')
+    {
+        int sum = letter_to_angle(path[pathLen - 3]) +
+                  letter_to_angle(path[pathLen - 2]) +
+                  letter_to_angle(path[pathLen - 1]);
+        pathLen -= 3;
+        path[pathLen++] = angle_to_letter(sum);
+    }
+}
+
+static void path_print(void)
+{
+    if (DEBUG_PRINT)
+    {
+        PRINTF("TRASEU (%d): ", pathLen);
+        for (int i = 0; i < pathLen; i++)
+            PRINTF("%c", path[i]);
+        PRINTF("\n");
+    }
+}
+
+// decizia la finalul lui ADVANCE, in functie de modul curent
+static Direction decide_at_junction(uint8_t mask, bool straight)
+{
+    bool right = mask & RIGHT_EXIT_MASK;
+    bool left  = mask & LEFT_EXIT_MASK;
+    int exits  = (int)right + (int)left + (int)straight;
+
+    Direction ruleDir = set_direction(mask, straight);
+
+    // viraj simplu (o singura iesire) sau citire ciudata: nu e o decizie, nu se inregistreaza
+    if (exits < 2)
+        return ruleDir;
+
+    if (runMode == MODE_EXPLORE)
+    {
+        path_push(direction_to_letter(ruleDir));
+        return ruleDir;
+    }
+
+    if (runMode == MODE_REPLAY)
+    {
+        if (replayIdx < pathLen)
+        {
+            char c = path[replayIdx];
+            bool available = (c == 'R' && right) || (c == 'L' && left) || (c == 'S' && straight);
+            if (available)
+            {
+                replayIdx++;
+                return letter_to_direction(c);
+            }
+        }
+        // verificare de siguranta picata: traseul nu se potriveste cu ce vede robotul
+        runMode = MODE_FALLBACK;
+        if (DEBUG_PRINT)
+            PRINTF("REPLAY desincronizat la pasul %d -> FALLBACK\n", replayIdx);
+    }
+
+    return ruleDir; // FALLBACK: regula mainii drepte
+}
+
+static void on_dead_end(void)
+{
+    if (runMode == MODE_EXPLORE)
+        path_push('B');
+    else if (runMode == MODE_REPLAY)
+    {
+        // in traseul optimizat nu ar trebui sa existe capete de drum
+        runMode = MODE_FALLBACK;
+        if (DEBUG_PRINT)
+            PRINTF("REPLAY: capat de drum neasteptat -> FALLBACK\n");
+    }
+}
+
+static void sw3_init(void)
+{
+    // SW3 = P0_6, activ pe 0. Nu e configurat in pin_mux.c, il configuram aici.
+    // (clock-urile pentru PORT0 si GPIO0 sunt deja pornite de BOARD_InitBootPins)
+    PORT_SetPinMux(PORT0, BOARD_SW3_GPIO_PIN, kPORT_MuxAlt0);
+    PORT0->PCR[BOARD_SW3_GPIO_PIN] |= PORT_PCR_IBE_MASK | PORT_PCR_PE_MASK | PORT_PCR_PS_MASK; // input + pull-up
+
+    gpio_pin_config_t sw3_config = {
+        .pinDirection = kGPIO_DigitalInput,
+        .outputLogic = 0U
+    };
+    GPIO_PinInit(BOARD_SW3_GPIO, BOARD_SW3_GPIO_PIN, &sw3_config);
+}
+
+static inline bool sw3_pressed(void)
+{
+    return GPIO_PinRead(BOARD_SW3_GPIO, BOARD_SW3_GPIO_PIN) == 0U;
+}
+
+static void start_replay(void)
+{
+    runMode = (pathLen > 0) ? MODE_REPLAY : MODE_FALLBACK;
+    replayIdx = 0;
+    resetMazeCounters();
+    postTurnCnt = 0;
+    finishCnt = 0;
+    finishGap = 0;
+    emptyCnt = 0;
+    last_error = 0;
+    curDetection = LINE;
+    enterState(FORWARD);
+}
+
 void updateState()
 {
     stateCnt++;
@@ -319,6 +507,9 @@ void updateState()
         if (finishCnt >= FINISH_CONFIRM)
         {
             enterState(STOP);
+            sw3Cnt = 0;
+            sw3Armed = false;
+            path_print();
             return;
         }
     }
@@ -368,6 +559,7 @@ void updateState()
         if (emptyCnt >= EMPTY_CONFIRM && !junctionSeen)
         {
             direction = REVERSE;
+            on_dead_end();
             resetMazeCounters();
             enterState(PRE_TURN_BRAKE);
         }
@@ -382,7 +574,7 @@ void updateState()
         // continuam inainte pana se confirma STOP sau pana se termina negrul
         if (stateCnt >= ADVANCE_CYCLES && finishCnt == 0)
         {
-            direction = set_direction(junction_mask, straight_seen);
+            direction = decide_at_junction(junction_mask, straight_seen);
             junction_mask = 0;
 
             if (direction == STRAIGHT)
@@ -437,6 +629,25 @@ void updateState()
             postTurnCnt = POST_TURN_IGNORE;
             resetMazeCounters();
             enterState(FORWARD);
+        }
+        break;
+
+    case STOP:
+        // asteapta SW3: apasare (debounce) si apoi eliberare => pornim traseul optimizat.
+        // Pornim la ELIBERARE, ca robotul sa nu plece cat timp ai mana pe el.
+        if (sw3_pressed())
+        {
+            if (++sw3Cnt >= SW3_DEBOUNCE)
+                sw3Armed = true;
+        }
+        else
+        {
+            sw3Cnt = 0;
+            if (sw3Armed)
+            {
+                sw3Armed = false;
+                start_replay();
+            }
         }
         break;
 
@@ -515,6 +726,8 @@ int main(void)
                 CTIMER0_PWM_2_CHANNEL,
                 GPIO0, 24U,
                 GPIO0, 27U);
+
+    sw3_init();
 
     delay_ms_blocking(100);
 

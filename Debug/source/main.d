@@ -107,7 +107,8 @@ source/main.o source/main.d: ../source/main.c \
  C:\Users\ester\Desktop\NXPHack\Hackathon-Maze-Solver\drivers/fsl_clock.h \
  C:\Users\ester\Desktop\NXPHack\Hackathon-Maze-Solver\board/pin_mux.h \
  C:\Users\ester\Desktop\NXPHack\Hackathon-Maze-Solver\include/hbridge.h \
- C:\Users\ester\Desktop\NXPHack\Hackathon-Maze-Solver\include/Config.h
+ C:\Users\ester\Desktop\NXPHack\Hackathon-Maze-Solver\include/Config.h \
+ C:\Users\ester\Desktop\NXPHack\Hackathon-Maze-Solver\drivers/fsl_port.h
 C:\Users\ester\Desktop\NXPHack\Hackathon-Maze-Solver\source\mcux_config.h:
 C:\Users\ester\Desktop\NXPHack\Hackathon-Maze-Solver\device/fsl_device_registers.h:
 C:\Users\ester\Desktop\NXPHack\Hackathon-Maze-Solver\device/MCXN947_cm33_core0.h:
@@ -217,3 +218,4 @@ C:\Users\ester\Desktop\NXPHack\Hackathon-Maze-Solver\drivers/fsl_clock.h:
 C:\Users\ester\Desktop\NXPHack\Hackathon-Maze-Solver\board/pin_mux.h:
 C:\Users\ester\Desktop\NXPHack\Hackathon-Maze-Solver\include/hbridge.h:
 C:\Users\ester\Desktop\NXPHack\Hackathon-Maze-Solver\include/Config.h:
+C:\Users\ester\Desktop\NXPHack\Hackathon-Maze-Solver\drivers/fsl_port.h:
