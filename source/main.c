@@ -108,6 +108,10 @@ int error, last_error = 0;
 #define TURN_SPEED_SLOW       15   // viteza de rotire dupa ce a atins linia, pana ajunge pe senzorii din mijloc
                                    // (daca motoarele nu mai pornesc la valoarea asta, mareste putin)
 #define STRAIGHT_CHECK_CYCLES  (5 * SAMPLING_BOOST)   // ultimele N cicluri din ADVANCE: daca S12/S13 vad linie => exista drum inainte
+#define FINISH_CONFIRM        (10 * SAMPLING_BOOST)  
+                                   // Trebuie sa fie MAI MARE decat timpul de trecere peste o intersectie in cruce
+                                   // si MAI MIC decat timpul de trecere peste banda de final. De calibrat pe pista.
+#define FINISH_GAP_TOLERANCE  (3 * SAMPLING_BOOST)   // cate cicluri "nu tot negru" toleram pe banda (palpairi de senzor)
 // #define TURN_TIMEOUT         400   // ~2 s de rotire fara linie => STOP
 
 #define TURN_OFFSET 3
@@ -181,7 +185,7 @@ typedef enum
     TURN,           // 4: pivoteaza rapid pana un senzor atinge linia noua
     TURN_SLOW,      // 5: pivoteaza lent pana linia e pe senzorii din mijloc
     BRAKE,          // 6: franare scurta dupa viraj
-    STOP            // 7: oprit (timeout)
+    STOP            // 7: oprit (banda de final)
 } States;
 
 typedef enum
@@ -211,6 +215,8 @@ bool junctionSeen = false;
 uint8_t junction_mask = 0;      // OR peste toate citirile din intersectie (ce brate au existat)
 bool straight_seen = false;     // S12/S13 au vazut linie la finalul lui ADVANCE
 int stateCnt = 0;       // cicluri petrecute in starea curenta
+int finishCnt = 0;      // cicluri cu toti cei 6 senzori pe negru (cu toleranta la palpairi)
+int finishGap = 0;      // cicluri consecutive in care NU toti senzorii au fost pe negru
 int postTurnCnt = 0;
 
 Detection detect_track(uint8_t sensors)
@@ -297,6 +303,31 @@ void updateState()
 {
     stateCnt++;
 
+    // --- banda de final: toti cei 6 senzori pe negru, mult timp ---
+    if (curState == FORWARD || curState == ADVANCE)
+    {
+        if ((sensor_data & 0x3F) == 0x3F)
+        {
+            finishCnt++;
+            finishGap = 0;
+        }
+        else if (finishCnt > 0 && ++finishGap > FINISH_GAP_TOLERANCE)
+        {
+            finishCnt = 0; // chiar am iesit de pe negru (ex. a fost doar o intersectie)
+            finishGap = 0;
+        }
+        if (finishCnt >= FINISH_CONFIRM)
+        {
+            enterState(STOP);
+            return;
+        }
+    }
+    else
+    {
+        finishCnt = 0;
+        finishGap = 0;
+    }
+
     switch (curState)
     {
     case FORWARD:
@@ -347,7 +378,9 @@ void updateState()
         if (stateCnt > ADVANCE_CYCLES - STRAIGHT_CHECK_CYCLES && center_on_line(sensor_data))
             straight_seen = true;
 
-        if (stateCnt >= ADVANCE_CYCLES)
+        // cat timp senzorul e pe negru complet nu decidem virajul: poate fi banda de final,
+        // continuam inainte pana se confirma STOP sau pana se termina negrul
+        if (stateCnt >= ADVANCE_CYCLES && finishCnt == 0)
         {
             direction = set_direction(junction_mask, straight_seen);
             junction_mask = 0;
@@ -456,6 +489,12 @@ void stateAction()
         break;
 
     case STOP:
+        // oprire definitiva la final: franare activa
+        brake_now = true;
+        speedL = 0;
+        speedR = 0;
+        break;
+
     default:
         speedL = 0;
         speedR = 0;
