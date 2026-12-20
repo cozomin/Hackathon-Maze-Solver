@@ -19,7 +19,9 @@
 extern uint32_t SystemCoreClock;
 #endif
 
+
 #define DEBUG_PRINT 0
+
 
 #define CHECK_BIT(var, pos) ((var) & (1 << (pos)))
 
@@ -87,23 +89,26 @@ float Kp = 1;   // Steering power
 float Kd = 1.6; // Anti-wobble
 int error, last_error = 0;
 
+#define SAMPLING_BOOST 2
+
 // Limita pentru steering (inainte era limitat doar de clamp-ul la +/-100 din HbridgeSpeed)
 #define STEERING_MAX         130   // 130 = identic cu originalul (motoarele se taie oricum la +/-100)
 
-// === MAZE TUNING (cicluri de ~5 ms) ===
-#define EMPTY_CONFIRM          8   // ~40 ms fara linie => capat de drum (inainte: 1 ciclu)
-#define JUNCTION_CONFIRM       3   // ~15 ms cu >=4 senzori => intersectie reala
-#define JUNCTION_EXIT_CONFIRM  2   // ~10 ms fara junction => am iesit din intersectie
-#define POST_TURN_IGNORE      20   // ~100 ms dupa viraj ignoram intersectiile (linia e taiata in unghi)
-#define ADVANCE_CYCLES        27   // ~350 ms inaintare (urmarind linia) ca rotile sa ajunga in dreptul
+// === MAZE TUNING ===
+#define EMPTY_CONFIRM          (8 * SAMPLING_BOOST)  // ~40 ms fara linie => capat de drum (inainte: 1 ciclu)
+#define JUNCTION_CONFIRM       (3 * SAMPLING_BOOST)  // ~15 ms cu >=4 senzori => intersectie reala
+#define JUNCTION_EXIT_CONFIRM  (2 * SAMPLING_BOOST)  // ~10 ms fara junction => am iesit din intersectie
+#define POST_TURN_IGNORE      (14 * SAMPLING_BOOST)  // ~100 ms dupa viraj ignoram intersectiile (linia e taiata in unghi)
+#define ADVANCE_CYCLES        (20 * SAMPLING_BOOST)  // ~350 ms inaintare (urmarind linia) ca rotile sa ajunga in dreptul
                                    // intersectiei (senzorul e ~15 cm in fata). DE CALIBRAT pe pista:
                                    // daca pivoteaza prea devreme -> mareste, daca trece de intersectie -> micsoreaza
-#define PRE_TURN_BRAKE_CYCLES  20   // ~40 ms franare inainte de pivotare, ca sa nu alunece din inertie
-#define BRAKE_CYCLES           10  // ~25 ms franare dupa viraj, ca sa nu depaseasca linia
-#define TURN_SPEED_FAST       25   // viteza de rotire pana cand un senzor atinge linia (= vechiul base_speed)
-#define TURN_SPEED_SLOW       20   // viteza de rotire dupa ce a atins linia, pana ajunge pe senzorii din mijloc
+#define PRE_TURN_BRAKE_CYCLES  (20 * SAMPLING_BOOST)  // ~40 ms franare inainte de pivotare, ca sa nu alunece din inertie
+#define BRAKE_CYCLES           (10 * SAMPLING_BOOST)  // ~25 ms franare dupa viraj, ca sa nu depaseasca linia
+#define TURN_SPEED_FAST       20   // viteza de rotire pana cand un senzor atinge linia (= vechiul base_speed)
+#define TURN_SPEED_SLOW       15   // viteza de rotire dupa ce a atins linia, pana ajunge pe senzorii din mijloc
                                    // (daca motoarele nu mai pornesc la valoarea asta, mareste putin)
-#define TURN_TIMEOUT         400   // ~2 s de rotire fara linie => STOP
+#define STRAIGHT_CHECK_CYCLES  (5 * SAMPLING_BOOST)   // ultimele N cicluri din ADVANCE: daca S12/S13 vad linie => exista drum inainte
+// #define TURN_TIMEOUT         400   // ~2 s de rotire fara linie => STOP
 
 #define TURN_OFFSET 3
 
@@ -183,7 +188,8 @@ typedef enum
 {
     LEFT,
     RIGHT,
-    REVERSE
+    REVERSE,
+    STRAIGHT
 } Direction;
 
 typedef enum
@@ -202,7 +208,8 @@ int emptyCnt = 0;
 int junctionCnt = 0;
 int junctionExitCnt = 0;
 bool junctionSeen = false;
-uint8_t junction_sensors = 0;
+uint8_t junction_mask = 0;      // OR peste toate citirile din intersectie (ce brate au existat)
+bool straight_seen = false;     // S12/S13 au vazut linie la finalul lui ADVANCE
 int stateCnt = 0;       // cicluri petrecute in starea curenta
 int postTurnCnt = 0;
 
@@ -228,17 +235,28 @@ Detection detect_track(uint8_t sensors)
     return LINE;
 }
 
-Direction set_direction(uint8_t sensors)
+// Regula mainii drepte (sau stangi daca RIGHT_FIRST = 0):
+//   viraj simplu dreapta  -> RIGHT        viraj simplu stanga -> LEFT
+//   intersectie cu dreapta -> RIGHT       intersectie fara dreapta, cu drum inainte -> STRAIGHT
+//   T (stanga+dreapta, fara inainte) -> RIGHT
+Direction set_direction(uint8_t mask, bool straight)
 {
-    if (CHECK_BIT(sensors, 0) && CHECK_BIT(sensors, 1)) // xxxx11 - Right Junction
+    bool right = mask & 0x01; // S10 sau S11 (cei mai din dreapta)
+    bool left  = mask & 0x20; // S14 sau S15 (cei mai din stanga)
+
+    if (RIGHT_FIRST)
     {
-        if (CHECK_BIT(sensors, 4) && CHECK_BIT(sensors, 5)) // 11xx11 - T-junction
-        {
-            return RIGHT_FIRST ? RIGHT : LEFT;
-        }
-        return RIGHT;
+        if (right)    return RIGHT;
+        if (straight) return STRAIGHT;
+        if (left)     return LEFT;
     }
-    return LEFT;
+    else
+    {
+        if (left)     return LEFT;
+        if (straight) return STRAIGHT;
+        if (right)    return RIGHT;
+    }
+    return REVERSE;
 }
 
 void setEngine(Direction dir, int speed)
@@ -272,6 +290,7 @@ static void resetMazeCounters(void)
     junctionCnt = 0;
     junctionExitCnt = 0;
     junctionSeen = false;
+    junction_mask = 0;
 }
 
 void updateState()
@@ -281,6 +300,7 @@ void updateState()
     switch (curState)
     {
     case FORWARD:
+    
         if (postTurnCnt > 0)
             postTurnCnt--;
 
@@ -288,18 +308,25 @@ void updateState()
         if (curDetection == JUNCTION)
         {
             junctionExitCnt = 0;
-            if (postTurnCnt == 0 && ++junctionCnt >= JUNCTION_CONFIRM)
-                junctionSeen = true;
-            if (junctionSeen)
-                junction_sensors = sensor_data; // ultimul esantion din intersectie
+            if (postTurnCnt == 0)
+            {
+                junction_mask |= sensor_data; // adunam bratele inca de la primul esantion
+                if (++junctionCnt >= JUNCTION_CONFIRM)
+                    junctionSeen = true;
+            }
         }
         else
         {
             junctionCnt = 0;
+            if (!junctionSeen)
+                junction_mask = 0; // a fost doar zgomot, nu intersectie
             if (junctionSeen && ++junctionExitCnt >= JUNCTION_EXIT_CONFIRM)
             {
-                direction = set_direction(junction_sensors);
+                // decizia se ia la finalul lui ADVANCE, cand stim si daca exista drum inainte
+                uint8_t mask = junction_mask;
                 resetMazeCounters();
+                junction_mask = mask;
+                straight_seen = false;
                 enterState(ADVANCE);
                 break;
             }
@@ -316,8 +343,28 @@ void updateState()
         break;
 
     case ADVANCE:
+        // in ultimele cicluri din ADVANCE verificam daca linia continua inainte
+        if (stateCnt > ADVANCE_CYCLES - STRAIGHT_CHECK_CYCLES && center_on_line(sensor_data))
+            straight_seen = true;
+
         if (stateCnt >= ADVANCE_CYCLES)
-            enterState(PRE_TURN_BRAKE);
+        {
+            direction = set_direction(junction_mask, straight_seen);
+            junction_mask = 0;
+
+            if (direction == STRAIGHT)
+            {
+                // drum inainte: fara pivotare, continuam pe linie
+                last_error = get_line_error(sensor_data);
+                postTurnCnt = POST_TURN_IGNORE;
+                resetMazeCounters();
+                enterState(FORWARD);
+            }
+            else
+            {
+                enterState(PRE_TURN_BRAKE);
+            }
+        }
         break;
 
     case PRE_TURN_BRAKE:
@@ -372,13 +419,16 @@ void stateAction()
     switch (curState)
     {
     case FORWARD:
-        pidDrive();
+        //prevetns correcting in 3-way intersections
+        if (curDetection == JUNCTION) { speedL = -base_speed; speedR = -base_speed; }
+        else pidDrive();
         break;
 
     case ADVANCE:
-        if (curDetection != EMPTY)
+        if (curDetection == LINE && center_on_line(sensor_data))
         {
-            // exista linie in fata senzorului: o urmarim, ca rotile sa ajunga centrate pe intersectie
+            // linie sub senzorii din mijloc: o urmarim, ca rotile sa ajunga centrate pe intersectie.
+            // NU urmarim bucati de brat vazute doar pe margine (ar roti robotul inainte de pivotare)
             pidDrive();
         }
         else
@@ -460,6 +510,6 @@ int main(void)
         // HbridgeSpeed(&g_hbridge, 60, 0);
 
         //
-        delay_ms_blocking(4);
+        delay_ms_blocking(4 / SAMPLING_BOOST);
     }
 }
